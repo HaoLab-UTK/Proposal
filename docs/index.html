@@ -166,6 +166,8 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin
 }
 .toolbar input[type="search"] { flex: 1 1 240px; }
 .toolbar select { max-width: 100%; text-overflow: ellipsis; }
+.sort-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.est { display: inline-block; margin-top: 4px; font-family: var(--font-data); font-size: 11.5px; color: var(--ink-2); background: var(--surface-2); border-radius: 4px; padding: 1px 6px; }
 .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
 .chip {
   border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px;
@@ -351,6 +353,14 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
       <input type="search" id="callSearch" placeholder="Search sponsor, program, team…" aria-label="Search calls">
       <button class="chip" id="cOpen" data-cstatus="open" aria-pressed="true"><i class="sw" style="background:var(--good)"></i>Open</button>
       <button class="chip" id="cClosed" data-cstatus="closed" aria-pressed="false"><i class="sw" style="background:var(--line-strong)"></i>Closed</button>
+      <label class="sort-label" for="callSort">Sort</label>
+      <select id="callSort" aria-label="Sort calls">
+        <option value="federal">Federal first</option>
+        <option value="deadline">Deadline (soonest first)</option>
+        <option value="fit">Relevance (highest fit first)</option>
+        <option value="award">Award size (largest first)</option>
+        <option value="added">Recently added</option>
+      </select>
       <span class="count" id="callCount"></span>
     </div>
     <div class="cards" id="callCards"></div>
@@ -701,19 +711,47 @@ function meter(score) {
   if (score == null) return "";
   return `<span class="meter" aria-hidden="true">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= score ? "on" : ""}"></i>`).join("")}</span>`;
 }
+// Largest per-award dollar amount stated in the award text; program totals ("$110M total") are ignored.
+function awardMax(c) {
+  const a = plain(c.award);
+  let best = null;
+  for (const m of a.matchAll(/\$\s?([\d.,]+)\s*(K|M|million|thousand)?/gi)) {
+    const near = (a.slice(Math.max(0, m.index - 12), m.index) + a.slice(m.index + m[0].length, m.index + m[0].length + 25)).toLowerCase();
+    if (near.includes("total")) continue;
+    let v = parseFloat(m[1].replace(/,/g, ""));
+    const u = (m[2] || "").toLowerCase();
+    v *= (u === "k" || u === "thousand") ? 1e3 : (u === "m" || u === "million") ? 1e6 : 1;
+    if (!isNaN(v) && (best === null || v > best)) best = v;
+  }
+  return best;
+}
+function fmtMoney(v) { return v >= 1e6 ? `$${+(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1e3)}K`; }
+function byDeadline(a, b) { return (a.s.days ?? (a.s.open ? 9999 : 99999)) - (b.s.days ?? (b.s.open ? 9999 : 99999)); }
+const SORTS = {
+  federal: (a, b) => (isFederal(b.c) - isFederal(a.c)) || byDeadline(a, b),
+  deadline: (a, b) => byDeadline(a, b),
+  fit: (a, b) => ((b.c.score ?? 0) - (a.c.score ?? 0)) || byDeadline(a, b),
+  award: (a, b) => ((awardMax(b.c) ?? -1) - (awardMax(a.c) ?? -1)) || byDeadline(a, b),
+  added: (a, b) => (b.c.added || "").localeCompare(a.c.added || "") || byDeadline(a, b),
+};
+let callSort = "federal";
+try { callSort = localStorage.getItem("tracker-call-sort") || "federal"; } catch (e) {}
+if (!SORTS[callSort]) callSort = "federal";
+
 function renderCalls() {
   const q = $("#callSearch").value.trim().toLowerCase();
   const want = pressed("[data-cstatus]").map(b => b.dataset.cstatus);
   const items = DATA.calls.map(c => ({ c, s: callStatus(c) }))
     .filter(({ s }) => want.includes(s.open ? "open" : "closed"))
     .filter(({ c }) => !q || plain([c.sponsor, c.program, c.team, c.fit, c.number].join(" ")).toLowerCase().includes(q))
-    .sort((a, b) => (isFederal(b.c) - isFederal(a.c)) || ((a.s.days ?? (a.s.open ? 9999 : 99999)) - (b.s.days ?? (b.s.open ? 9999 : 99999))));
+    .sort(SORTS[callSort]);
   $("#callCount").textContent = plural(items.length, "call");
   const nFed = items.filter(x => isFederal(x.c)).length;
   const head = (fed, n) => `<div class="group-head${fed ? " fed" : ""}"><h3>${fed ? "Federal agencies" : "Centers, foundations and university programs"}</h3><span>${plural(n, "call")}</span></div>`;
   $("#callCards").innerHTML = items.length ? items.map(({ c, s }, i) => {
     const fed = isFederal(c);
-    const lead = i === 0 ? head(fed, fed ? nFed : items.length - nFed) : (i === nFed && !fed ? head(false, items.length - nFed) : "");
+    const lead = callSort !== "federal" ? "" : i === 0 ? head(fed, fed ? nFed : items.length - nFed) : (i === nFed && !fed ? head(false, items.length - nFed) : "");
+    const am = awardMax(c);
     const fitText = plain(c.fit).replace(/;\s*\d\s*$/, "");
     const right = s.next
       ? `<div class="days"><b>${s.days}</b> <small class="mono">d</small><span>${esc(fmtLong.format(parseDate(s.next)))}</span></div>`
@@ -724,7 +762,7 @@ function renderCalls() {
       <div class="sponsor">${inline(c.sponsor)}${c.number ? ` · <span class="mono" style="font-size:12px">${esc(c.number)}</span>` : ""}</div>
       <dl>
         <dt>Deadline</dt><dd>${inline(c.deadline_text)}</dd>
-        <dt>Award</dt><dd>${inline(c.award)}</dd>
+        <dt>Award</dt><dd>${inline(c.award)}<br><span class="est" title="Largest per-award amount stated above; used for sorting by award size">${am === null ? "max per award: not stated" : "max per award ≈ " + fmtMoney(am)}</span></dd>
         <dt>Fit</dt><dd><span class="fit">${meter(c.score)}<span class="mono" style="font-size:12px">${c.score ?? "?"}/5</span></span><br>${esc(fitText)}</dd>
         <dt>Team</dt><dd>${inline(c.team)}</dd>
       </dl>
@@ -861,6 +899,12 @@ fetch("data.json", { cache: "no-store" })
     renderHeader(); renderTiles(); renderRunway();
     renderCalls(); fillIdeaCalls(); renderVerdictBars(); renderIdeas(); renderCollab(); renderLog(); renderReports();
     $("#callSearch").addEventListener("input", renderCalls);
+    $("#callSort").value = callSort;
+    $("#callSort").addEventListener("change", e => {
+      callSort = e.target.value;
+      try { localStorage.setItem("tracker-call-sort", callSort); } catch (err) {}
+      renderCalls();
+    });
     $$("[data-cstatus]").forEach(b => toggle(b, renderCalls));
     $("#ideaSearch").addEventListener("input", renderIdeas);
     $("#ideaCall").addEventListener("change", renderIdeas);
