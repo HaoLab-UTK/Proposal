@@ -286,7 +286,9 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
 .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 1; }
 .dlg-head strong { font-family: var(--font-display); font-size: 16px; min-width: 0; }
 .dlg-body { padding: 8px 24px 28px; overflow-wrap: anywhere; }
-.dlg-body table { display: block; overflow-x: auto; }
+.dlg-body table { display: block; overflow-x: auto; width: max-content; max-width: 100%; }
+.dlg-body th, .dlg-body td { overflow-wrap: normal; word-break: normal; min-width: 7.5em; max-width: 30em; }
+.dlg-body td a { overflow-wrap: anywhere; }
 .dlg-body th { white-space: normal; text-transform: none; letter-spacing: 0; font-size: 13px; }
 .dlg-body code { background: var(--surface-2); border-radius: 4px; padding: 1px 4px; font-family: var(--font-data); font-size: .9em; }
 .md p, .md li { max-width: 78ch; }
