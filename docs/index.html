@@ -586,7 +586,7 @@ function renderTiles() {
   const rolling = open.filter(x => !x.s.next).length;
   const dated = open.filter(x => x.s.next).sort((a, b) => a.s.days - b.s.days);
   const nextUp = dated[0];
-  const full = DATA.ideas.filter(i => !i.short);
+  const full = DATA.ideas;
   const pursue = full.filter(i => i.vk === "pursue").length;
   const past = DATA.collaborators.filter(p => p.status === "Past collaborator").length;
   const rec = DATA.collaborators.filter(p => p.status === "Recommended").length;
@@ -594,7 +594,7 @@ function renderTiles() {
     ["Open calls", `${open.length}`, `of ${calls.length} tracked · ${rolling} with no fixed date`],
     ["Next deadline", nextUp ? (nextUp.s.days === 0 ? "Today" : `${nextUp.s.days}<small>days</small>`) : "—",
       nextUp ? `${shortName(nextUp.c)} · ${fmtShort.format(parseDate(nextUp.s.next))}` : "No dated deadline"],
-    ["Ideas to pursue", `${pursue}`, `of ${full.length} fully evaluated`],
+    ["Ideas to pursue", `${pursue}`, `of ${full.length} ideas screened`],
     ["Collaborators", `${past + rec}`, `${past} past · ${rec} recommended`],
   ];
   $("#tiles").innerHTML = tiles.map(([l, v, n]) =>
@@ -852,8 +852,10 @@ function linkIdeasToCalls() {
       if (s > score) { score = s; best = c; }
     }
     i.callIdx = best ? best.idx : null;
-    if (best) best.nIdeas++;
   });
+  const hasShort = new Set(DATA.ideas.filter(i => i.short && i.callIdx !== null).map(i => i.callIdx));
+  DATA.ideas = DATA.ideas.filter(i => i.short || i.callIdx === null || !hasShort.has(i.callIdx));
+  DATA.ideas.forEach(i => { if (i.callIdx !== null) DATA.calls[i.callIdx].nIdeas++; });
 }
 let ideaCallIdx = null;
 function setIdeaCall(idx) {
