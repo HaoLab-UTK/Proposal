@@ -1,6 +1,6 @@
 {
- "built": "2026-12-01T19:21:39+00:00",
- "commit": "cfab12e",
+ "built": "2026-12-04T14:09:58+00:00",
+ "commit": "06a5614",
  "calls": [
   {
    "deadline_text": "2026-12-09 (full proposal emailed to the ISSE director; time and time zone not stated)",
@@ -2837,6 +2837,12 @@
   }
  ],
  "log": [
+  {
+   "sha": "e39e682",
+   "date": "2026-12-01T19:21:44+00:00",
+   "subject": "Remove old funding scans (2026-12-01)",
+   "kind": "cleanup"
+  },
   {
    "sha": "cfab12e",
    "date": "2026-12-01T13:57:41+00:00",
