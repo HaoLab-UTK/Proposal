@@ -1,6 +1,6 @@
 {
- "built": "2026-12-13T13:56:33+00:00",
- "commit": "737a0f8",
+ "built": "2026-12-13T21:19:47+00:00",
+ "commit": "7b4e3d3",
  "calls": [
   {
    "deadline_text": "2026-12-09 (full proposal emailed to the ISSE director; time and time zone not stated)",
@@ -17,7 +17,9 @@
    "link": "https://isse.utk.edu/wp-content/uploads/sites/5/2026/11/2027-RFP-and-Cover.pdf",
    "added": "2026-11-25",
    "source": "funding/2026-11-25.md",
-   "section": "New Calls"
+   "section": "New Calls",
+   "eligibility": "PIs must be UT faculty or staff; teams must have multiple investigators from multiple disciplines; UTIA faculty need at least one UTK co-PI; \"Researchers may serve as the PI on only one proposal submission\"; every team member and their department head sign the cover sheet.",
+   "route": "direct"
   },
   {
    "deadline_text": "2027-02-02, 9:30 AM ET (full application through DOE eXCHANGE; no concept paper or LOI)",
@@ -35,6 +37,8 @@
    "added": "2026-12-04",
    "source": "funding/2026-12-04.md",
    "section": "New Calls",
+   "eligibility": "U.S. universities may apply alone or lead a team. FFRDCs and DOE labs (for example ORNL) may lead or join a team but may not apply alone. State, local and tribal governments only as team members. No cost share for universities, nonprofits, small businesses or FFRDCs (large businesses 20%). The NOFO names TVA as a federal instrumentality that ARPA-E can fund through an agreement consistent with its sponsoring agreement (VI.D.2). No submission limit if applications are scientifically distinct; no internal pre-selection stated.",
+   "route": "direct",
    "number": "DE-FOA-0003642",
    "first_reported": "2026-12-04"
   },
@@ -53,7 +57,9 @@
    "link": "https://simpler.grants.gov/opportunity/2c5fcf26-2264-42ae-9bc9-60f591fd770c",
    "added": "2026-10-21",
    "source": "funding/summaries/2026-10.md",
-   "section": "New Calls"
+   "section": "New Calls",
+   "eligibility": "",
+   "route": ""
   },
   {
    "deadline_text": "Pre-application suggested by 2026-11-30; applications by 2026-12-01 for FY2027 funding; closes 2027-09-30",
@@ -73,6 +79,8 @@
    "added": "2026-10-21",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "DE-FOA-0003665",
    "first_reported": "2026-10-21"
   },
@@ -90,6 +98,8 @@
    "added": "2026-10-21",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "NSF 26-516",
    "first_reported": "2026-10-21"
   },
@@ -107,6 +117,8 @@
    "added": "2026-10-21",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "NSF 26-518",
    "first_reported": "2026-10-21"
   },
@@ -124,6 +136,8 @@
    "added": "2026-10-21",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "NSF 26-515",
    "first_reported": "2026-10-21"
   },
@@ -143,6 +157,8 @@
    "added": "2026-10-21",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "NSF 22-586",
    "first_reported": "2026-10-21"
   },
@@ -162,6 +178,8 @@
    "added": "2026-10-25",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "colleges and universities are eligible for integrated projects (NOFO Part III); UT Knoxville qualifies.",
+   "route": "direct",
    "number": "USDA-NIFA-AFRI-011134 (A1712)",
    "first_reported": "2026-10-25"
   },
@@ -182,6 +200,8 @@
    "added": "2026-10-31",
    "source": "funding/summaries/2026-10.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "NOAA-OAR-CPO-2027-33392",
    "first_reported": "2026-10-31"
   },
@@ -202,6 +222,8 @@
    "added": "2026-11-10",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "",
    "number": "FY2028 SERDP Core BAA",
    "first_reported": "2026-11-10"
   },
@@ -221,6 +243,8 @@
    "added": "2026-11-19",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "",
+   "route": "partner",
    "number": "G27AS00170",
    "first_reported": "2026-11-19"
   },
@@ -240,6 +264,8 @@
    "added": "2026-11-20",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "PIs at U.S. institutions eligible for NSF funding who can serve as an NSF PI; \"early-career scientists and investigators are strongly encouraged to apply.\"",
+   "route": "direct",
    "number": "RFP 2026-27 (NSF-EAR 2425607)",
    "first_reported": "2026-11-20"
   },
@@ -259,6 +285,8 @@
    "added": "2026-11-22",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "full-time assistant professors at ORAU member institutions \"within two years of their initial tenure track appointment (January 1, 2025 to January 6, 2027)\". The FAQ says non-tenure-track \"Research Assistant Professor\" titles are not eligible and only time at the current institution counts; there is no citizenship requirement.",
+   "route": "partner",
    "number": "not stated",
    "first_reported": "2026-11-22"
   },
@@ -278,6 +306,8 @@
    "added": "2026-11-22",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "any career stage, academia or government; up to four PIs; **at least one PI must be a USGS employee**; the participant table must name a USGS Fundamental Science Practices (FSP) liaison, and each group has a data and computing liaison. Contacting Interim Director Leslie Hsu before submitting is \"strongly encourage[d]\".",
+   "route": "partner",
    "number": "not stated",
    "first_reported": "2026-11-22"
   },
@@ -295,6 +325,8 @@
    "added": "2026-11-22",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "standard PAPPG; no limits on PI, proposals per organization or proposals per PI.",
+   "route": "direct",
    "number": "NSF 26-514",
    "first_reported": "2026-11-22"
   },
@@ -312,6 +344,8 @@
    "added": "2026-11-22",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "accredited U.S. institutions of higher education and certain non-profits; no PI or proposal limits. **Tennessee is not EPSCoR-eligible** ([NSF EPSCoR list](https://nsf.gov/funding/initiatives/epscor/epscor-criteria-eligibility)); collaboratives \"led by the institution in the EPSCoR jurisdiction are particularly welcomed\".",
+   "route": "direct",
    "number": "NSF 26-517",
    "first_reported": "2026-11-22"
   },
@@ -329,6 +363,8 @@
    "added": "2026-11-22",
    "source": "funding/summaries/2026-11.md",
    "section": "New Calls",
+   "eligibility": "\"interdisciplinary, social science research efforts\" (\"largely rooted in the social sciences\", with \"multidisciplinary collaborations with scholars in basic science and engineering\"); Sloan \"looks to focus its support for faculty at the Assistant and Associate Professor level\" and on training doctoral and postdoctoral students; no policy advocacy; projects outside the U.S. or \"solely related to climate change\" are generally out of scope.",
+   "route": "direct",
    "number": "not stated",
    "first_reported": "2026-11-22"
   }
@@ -3164,6 +3200,12 @@
   }
  ],
  "log": [
+  {
+   "sha": "7b4e3d3",
+   "date": "2026-12-13T13:56:33+00:00",
+   "subject": "Funding call scan (2026-12-13): 0 new calls, 0 ideas",
+   "kind": "scan"
+  },
   {
    "sha": "737a0f8",
    "date": "2026-12-10T13:56:20+00:00",

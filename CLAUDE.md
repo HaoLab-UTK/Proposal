@@ -54,8 +54,8 @@ static; `docs/data.json` is generated from `funding/` and
   excludes personal details).
 - If the scan file layout changes (table headers such as "Next Deadline |
   Sponsor | Program | Award Size", "Call | Idea | Verdict", "# | Idea | ... |
-  Verdict", or the registry "Name" tables), update `scripts/build_site.py` so
-  the website keeps parsing them.
+  Verdict", the `- Eligibility:` bullet in Call Notes, or the registry "Name"
+  tables), update `scripts/build_site.py` so the website keeps parsing them.
 
 ## Funding Call Scan Rule
 
@@ -122,7 +122,14 @@ each scan as a dated file in `funding/`. Any field or sponsor type is allowed
    "New Calls" table (Next Deadline | Sponsor | Program | Award Size |
    Hao Lab Fit (score) | Suggested Team | Link | Added), "Call Notes" with
    one block per call, the ideas sections from the Funding Idea Rule, and
-   "Considered but not listed". The monthly summary in `funding/summaries/`
+   "Considered but not listed". Each call's notes block opens with the call's
+   name as a bold line or heading and includes a `- Eligibility:` bullet
+   (who can apply as PI, submission limits, nomination or internal
+   pre-selection, an institute that submits, required partners); the website
+   shows it as "Who can apply". In the Next Deadline cell, name each dated
+   step (for example "LOI 2027-01-10; full proposal 2027-02-20") and write
+   "not stated" or "not verified" for a date that could not be confirmed, so
+   the website can list every step and flag dates to confirm. The monthly summary in `funding/summaries/`
    shows the content to expect. Never edit or delete earlier scan files.
 6. Append every call in the new scan file to `funding/seen-calls.md` (date,
    sponsor, program, solicitation number, URL, scan file). Only the cleanup

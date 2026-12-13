@@ -21,6 +21,22 @@ OUT = REPO_ROOT / "docs" / "data.json"
 SCAN_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.md$")
 DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
+# Call Notes: a block starts at a heading or a bold title line; its
+# "- Eligibility: ..." bullet (plus indented continuation lines) says who can apply.
+TITLE_RE = re.compile(r"^(#{2,6}\s+(.*)|\*\*([^*]+)\*\*)")
+ELIG_RE = re.compile(r"^- \*{0,2}(?:Eligib[a-z]*|Who can apply)[^:]*:\*{0,2}\s*(.*)", re.I)
+MATCH_STOP = {
+    "the", "and", "for", "program", "call", "with", "via", "notes", "ideas",
+    "fy2026", "fy2027", "fy2028", "2026", "2027", "2028",
+}
+# Who submits: a PI can apply directly, or the call needs a nomination,
+# a limited-submission slot, an institute that submits, or a required partner.
+PARTNER_RE = re.compile(
+    r"limited.submission|nominat|councilor|per institution|submits? on behalf"
+    r"|\bvia\b|institute submission|must partner|must be an? [A-Za-z]+ employee"
+    r"|at least one PI must|by invitation only",
+    re.I,
+)
 
 
 def git(*args):
@@ -69,6 +85,50 @@ def first_link(cell):
 def fit_score(cell):
     m = re.search(r";\s*(\d)\s*$", cell)
     return int(m.group(1)) if m else None
+
+
+def match_words(s):
+    return {w for w in re.findall(r"[a-z0-9]{3,}", s.lower()) if w not in MATCH_STOP}
+
+
+def eligibility_blocks(text):
+    """Return (block title, eligibility text) for every Eligibility bullet."""
+    out, title = [], ""
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        m = TITLE_RE.match(lines[i])
+        if m:
+            title = (m.group(2) or m.group(3) or "").strip()
+        e = ELIG_RE.match(lines[i])
+        if e:
+            buf = [e.group(1)]
+            i += 1
+            while i < len(lines) and lines[i].startswith("  "):
+                buf.append(lines[i].strip())
+                i += 1
+            out.append((title, " ".join(buf).strip()))
+            continue
+        i += 1
+    return out
+
+
+def add_eligibility(call, blocks):
+    """Attach the best-matching Eligibility bullet (at least 3 shared words)."""
+    words = match_words(f'{call["program"]} {call["sponsor"]}')
+    best, score = "", 0
+    for title, text in blocks:
+        n = len(match_words(title) & words)
+        if n > score:
+            best, score = text, n
+    call["eligibility"] = best if score >= 3 else ""
+    basis = " ".join([call["eligibility"], call["deadline_text"], call["sponsor"]])
+    if PARTNER_RE.search(basis):
+        call["route"] = "partner"
+    elif call["eligibility"]:
+        call["route"] = "direct"
+    else:
+        call["route"] = ""
 
 
 def parse_doc(path, kind):
@@ -122,6 +182,9 @@ def parse_doc(path, kind):
                         "short": True,
                     }
                 )
+    blocks = eligibility_blocks(text)
+    for call in calls:
+        add_eligibility(call, blocks)
     return {
         "file": rel,
         "kind": kind,

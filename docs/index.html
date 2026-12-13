@@ -230,6 +230,46 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { color: var(--accent-ink); filter: brightness(1.08); }
 
+.p-upcoming { background: var(--accent-soft); } .p-upcoming .sw { background: var(--s1); }
+.p-check { background: var(--warn-soft); } .p-check .sw { background: var(--warn); }
+.p-direct { background: var(--good-soft); } .p-direct .sw { background: var(--good); }
+.p-partner { background: var(--surface-2); } .p-partner .sw { background: var(--s2); }
+.p-unknown { background: var(--surface-2); color: var(--muted); } .p-unknown .sw { background: var(--line-strong); }
+.who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.checked { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+/* my list (saved calls, this browser only) */
+.btn.saved { background: var(--warn-soft); border-color: var(--warn); color: var(--ink); }
+.track { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
+.track label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.track select, .track input {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 8px; font: 13px var(--font-body); min-width: 0;
+}
+.track input { flex: 1 1 160px; }
+.track select:focus, .track input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* calendar */
+.cal-month { margin: 0; padding: 14px 0 6px; font-family: var(--font-display); font-size: 17px; letter-spacing: -.01em; border-bottom: 1px solid var(--line); }
+.cal-month:first-child { padding-top: 0; }
+.cal-row { display: grid; grid-template-columns: 92px 64px minmax(0, 1fr) auto; gap: 6px 14px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cal-row:last-child { border-bottom: 0; }
+.cal-date { font-family: var(--font-data); font-size: 13px; }
+.cal-date small { display: block; color: var(--muted); font-size: 11.5px; }
+.cal-days { font-family: var(--font-data); font-size: 13px; color: var(--ink-2); }
+.cal-days.soon { color: var(--ink); font-weight: 600; }
+.cal-what { min-width: 0; }
+.cal-what .stage { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+.cal-what .name { font-weight: 600; overflow-wrap: anywhere; }
+.cal-what .sub { font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.cal-act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 640px) {
+  .cal-row { grid-template-columns: 84px minmax(0, 1fr); }
+  .cal-days { grid-column: 1; grid-row: 2; }
+  .cal-what { grid-column: 2; grid-row: 1 / span 2; }
+  .cal-act { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
 /* verdict bars */
 .vbars { display: grid; gap: 4px; }
 .vrow {
@@ -346,6 +386,7 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button role="tab" id="tab-calls" data-tab="calls" aria-selected="true">Calls <span class="c" id="nCalls"></span></button>
+    <button role="tab" id="tab-cal" data-tab="calendar" aria-selected="false">Calendar <span class="c" id="nCal"></span></button>
     <button role="tab" id="tab-ideas" data-tab="ideas" aria-selected="false">Ideas <span class="c" id="nIdeas"></span></button>
     <button role="tab" id="tab-collab" data-tab="collab" aria-selected="false">Collaborators <span class="c" id="nCollab"></span></button>
     <button role="tab" id="tab-log" data-tab="log" aria-selected="false">Log <span class="c" id="nLog"></span></button>
@@ -357,6 +398,13 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
       <input type="search" id="callSearch" placeholder="Search sponsor, program, team…" aria-label="Search calls">
       <button class="chip" id="cOpen" data-cstatus="open" aria-pressed="true"><i class="sw" style="background:var(--good)"></i>Open</button>
       <button class="chip" id="cClosed" data-cstatus="closed" aria-pressed="false"><i class="sw" style="background:var(--line-strong)"></i>Closed</button>
+      <button class="chip" id="cMine" aria-pressed="false" title="Show only the calls you saved in this browser">★ My list <span class="mono" id="nMine">0</span></button>
+      <select id="callRoute" aria-label="Filter by who can apply">
+        <option value="">Who can apply: all</option>
+        <option value="direct">PI applies directly</option>
+        <option value="partner">Needs nomination, institute or partner</option>
+        <option value="unknown">Eligibility not summarized</option>
+      </select>
       <label class="sort-label" for="callSort">Sort</label>
       <select id="callSort" aria-label="Sort calls">
         <option value="federal">Federal first</option>
@@ -368,6 +416,21 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
       <span class="count" id="callCount"></span>
     </div>
     <div class="cards" id="callCards"></div>
+    <div class="toolbar">
+      <button class="btn" id="exportCsv" type="button">Export my list (CSV)</button>
+      <p class="note-box" style="flex:1 1 320px">★ Save keeps a call, your progress and a note in this browser only. Nothing is sent anywhere, and other visitors do not see it. Export the CSV to keep a copy.</p>
+    </div>
+  </section>
+
+  <section data-panel="calendar" class="stack" role="tabpanel" aria-labelledby="tab-cal" hidden>
+    <div class="toolbar">
+      <button class="chip" id="calMine" aria-pressed="false">★ My list only</button>
+      <button class="chip" id="calFed" aria-pressed="false">Federal only</button>
+      <button class="btn primary" id="icsAll" type="button">Download calendar (.ics)</button>
+      <span class="count" id="calCount"></span>
+    </div>
+    <div class="panel"><div id="calList"></div></div>
+    <p class="note-box">Every upcoming step of every open call (LOI, pre-proposal, full proposal, internal deadlines when the report gives them), taken from the scan reports. The .ics file adds all-day events with a reminder 7 days ahead; import it into Outlook, Google or Apple Calendar. Always confirm dates on the official page: university internal and nomination deadlines usually come earlier.</p>
   </section>
 
   <section data-panel="ideas" class="stack" role="tabpanel" aria-labelledby="tab-ideas" hidden>
@@ -482,14 +545,95 @@ const fmtShort = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeri
 const fmtLong = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
 const plural = (n, w, p) => `${n} ${n === 1 ? w : (p || w + "s")}`;
 
+// A deadline the report could not pin down (internal or nomination dates, missing time, conflicting sources).
+const CHECK_RE = /not stated|not verified|unverified|unconfirmed|could not be verified|conflict|comes first|internal deadline is earlier/i;
+// A call that is announced or recurring but has no posted date yet.
+const UPCOMING_RE = /expected|forecast|anticipated|not (yet )?posted|to be announced|\bTB[AD]\b|next round|coming/i;
 function callStatus(c) {
   const next = c.dates.find(d => daysUntil(d) >= 0) || null;
+  const check = CHECK_RE.test(plain(c.deadline_text));
   if (next) {
     const n = daysUntil(next);
-    return { open: true, next, days: n, label: n <= SOON_DAYS ? "Due soon" : (c.rolling ? "Open · rolling" : "Open"), cls: n <= SOON_DAYS ? "p-soon" : "p-open" };
+    return { open: true, next, days: n, check, label: n <= SOON_DAYS ? "Due soon" : (c.rolling ? "Open · rolling" : "Open"), cls: n <= SOON_DAYS ? "p-soon" : "p-open" };
   }
-  if (c.rolling) return { open: true, next: null, days: null, label: "Rolling", cls: "p-rolling" };
-  return { open: false, next: null, days: null, label: "Closed", cls: "p-closed" };
+  if (c.rolling) return { open: true, next: null, days: null, check, label: "Rolling", cls: "p-rolling" };
+  if (!c.dates.length && UPCOMING_RE.test(plain(c.deadline_text)))
+    return { open: true, next: null, days: null, check: true, label: "Upcoming", cls: "p-upcoming" };
+  return { open: false, next: null, days: null, check: false, label: "Closed", cls: "p-closed" };
+}
+const ROUTE = {
+  direct: ["PI applies directly", "p-direct"],
+  partner: ["Nomination, institute or partner needed", "p-partner"],
+  unknown: ["Eligibility: see report", "p-unknown"],
+};
+const routeOf = c => c.route || "unknown";
+
+// ---------- my list (saved in this browser only) ----------
+const TRACK_STATES = ["Interested", "Preparing", "Submitted", "Not pursuing"];
+const SAVE_KEY = "tracker-saved-v1";
+let SAVED = {};
+try { SAVED = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}") || {}; } catch (e) { SAVED = {}; }
+function persistSaved() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVED)); } catch (e) {} }
+function callKey(c) { return c.link || `${plain(c.sponsor)}|${plain(c.program)}`; }
+const isSaved = c => Object.prototype.hasOwnProperty.call(SAVED, callKey(c));
+function updateMineCount() { $("#nMine").textContent = DATA.calls.filter(isSaved).length; }
+
+// ---------- dated steps (LOI, pre-proposal, full proposal, internal) ----------
+function callSteps(c) {
+  const segs = c.deadline_text.split(/[;()]/);
+  return c.dates.filter(d => daysUntil(d) >= 0).map(d => {
+    const seg = segs.find(s => s.includes(d)) || "";
+    const at = seg.indexOf(d);
+    let stage = plain(at > 0 ? seg.slice(0, at) : "").replace(/\b(by|on|due|before|at)\s*$/i, "").replace(/[\s:,;-]+$/, "").trim();
+    const detail = plain(at >= 0 ? seg.slice(at + 10) : "").replace(/^[\s,;:-]+/, "").trim();
+    stage = stage ? stage[0].toUpperCase() + stage.slice(1) : "Deadline";
+    return { c, date: d, stage, detail };
+  });
+}
+
+// ---------- exports ----------
+function download(name, type, text) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const icsText = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+function icsFold(line) {
+  const out = [];
+  while (line.length > 73) { out.push(line.slice(0, 73)); line = " " + line.slice(73); }
+  out.push(line);
+  return out.join("\r\n");
+}
+function hashKey(s) { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h.toString(36); }
+function ymd(d) { return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`; }
+function buildIcs(steps) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const page = location.href.split("#")[0];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HaoLab-UTK//Funding Tracker//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Funding deadlines"];
+  for (const s of steps) {
+    const start = parseDate(s.date), end = new Date(start.getTime() + DAY + 3600000);
+    const desc = [plain(s.c.program), plain(s.c.sponsor), "Deadline: " + plain(s.c.deadline_text),
+      s.c.link ? "Official page: " + s.c.link : "", "Tracker: " + page, "Confirm the date on the official page."].filter(Boolean).join("\n");
+    lines.push("BEGIN:VEVENT", `UID:${hashKey(callKey(s.c))}-${s.date.replace(/-/g, "")}@haolab-utk.github.io`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${ymd(start)}`, `DTEND;VALUE=DATE:${ymd(end)}`,
+      `SUMMARY:${icsText(`${s.stage}: ${shortName(s.c)}${s.detail ? " (" + s.detail + ")" : ""}`)}`,
+      `DESCRIPTION:${icsText(desc)}`);
+    if (s.c.link) lines.push(`URL:${s.c.link}`);
+    lines.push("BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", `DESCRIPTION:${icsText("In 7 days: " + s.stage + ", " + shortName(s.c))}`, "END:VALARM", "END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+const csvCell = v => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+function exportCsv() {
+  const rows = DATA.calls.filter(isSaved).map(c => {
+    const s = callStatus(c), t = SAVED[callKey(c)] || {};
+    return [plain(c.program), plain(c.sponsor), s.next || (s.open ? "no fixed date" : "closed"), plain(c.deadline_text), s.label,
+      ROUTE[routeOf(c)][0], t.state || "", t.note || "", c.link || "", REPO + c.source];
+  });
+  const head = ["Program", "Sponsor", "Next date", "Deadline details", "Status", "Who can apply", "My progress", "My note", "Official page", "Report"];
+  download("my-funding-list.csv", "text/csv;charset=utf-8", "\ufeff" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n");
 }
 function verdictKey(v) {
   const s = plain(v).trim().toLowerCase();
@@ -613,7 +757,7 @@ function renderRunway() {
   const items = all.filter(x => x.s.open && x.s.next).sort((a, b) => a.s.days - b.s.days);
   const rolling = all.filter(x => x.s.open && !x.s.next).sort((a, b) => isFederal(b.c) - isFederal(a.c));
   $("#rolling").innerHTML = rolling.length
-    ? `<span class="k">Rolling · no fixed date</span>` + rolling.map(x =>
+    ? `<span class="k">No fixed date · rolling or upcoming</span>` + rolling.map(x =>
         `<button class="pill-btn${isFederal(x.c) ? " fed" : ""}" data-doc="${esc(x.c.source)}" data-anchor="${esc(x.c.section)}" title="${esc(plain(x.c.program))}">${esc(shortName(x.c))}</button>`).join("")
     : "";
   $("#rolling").hidden = !rolling.length;
@@ -746,8 +890,12 @@ if (!SORTS[callSort]) callSort = "federal";
 function renderCalls() {
   const q = $("#callSearch").value.trim().toLowerCase();
   const want = pressed("[data-cstatus]").map(b => b.dataset.cstatus);
+  const mine = $("#cMine").getAttribute("aria-pressed") === "true";
+  const route = $("#callRoute").value;
   const items = DATA.calls.map(c => ({ c, s: callStatus(c) }))
     .filter(({ s }) => want.includes(s.open ? "open" : "closed"))
+    .filter(({ c }) => !mine || isSaved(c))
+    .filter(({ c }) => !route || routeOf(c) === route)
     .filter(({ c }) => !q || plain([c.sponsor, c.program, c.team, c.fit, c.number].join(" ")).toLowerCase().includes(q))
     .sort(SORTS[callSort]);
   $("#callCount").textContent = plural(items.length, "call");
@@ -761,24 +909,57 @@ function renderCalls() {
     const right = s.next
       ? `<div class="days"><b>${s.days}</b> <small class="mono">d</small><span>${esc(fmtLong.format(parseDate(s.next)))}</span></div>`
       : (s.open ? `<div class="days"><span>no fixed date</span></div>` : `<div class="days"><span>closed ${esc(c.dates[c.dates.length - 1] || "")}</span></div>`);
+    const [routeLabel, routeCls] = ROUTE[routeOf(c)];
+    const elig = plain(c.eligibility || "");
+    const eligShort = elig.length > 230 ? elig.slice(0, 227).replace(/\s+\S*$/, "") + "…" : elig;
+    const saved = isSaved(c), t = SAVED[callKey(c)] || {};
+    const steps = callSteps(c);
     return `${lead}<article class="card${fed ? " fed" : ""}">
-      <div class="card-top"><span class="pills">${fed ? `<span class="pill p-fed"><i class="sw"></i>Federal</span>` : ""}<span class="pill ${s.cls}"><i class="sw"></i>${esc(s.label)}</span></span>${right}</div>
+      <div class="card-top"><span class="pills">${fed ? `<span class="pill p-fed"><i class="sw"></i>Federal</span>` : ""}<span class="pill ${s.cls}"><i class="sw"></i>${esc(s.label)}</span>${s.open && s.check ? `<span class="pill p-check" title="The report flags a date that is not stated, not verified or comes from an internal or nomination step. Confirm it before planning."><i class="sw"></i>Confirm date</span>` : ""}</span>${right}</div>
       <h3>${inline(c.program)}</h3>
       <div class="sponsor">${inline(c.sponsor)}${c.number ? ` · <span class="mono" style="font-size:12px">${esc(c.number)}</span>` : ""}</div>
       <dl>
-        <dt>Deadline</dt><dd>${inline(c.deadline_text)}</dd>
+        <dt>Deadline</dt><dd>${inline(c.deadline_text)}${c.added ? `<span class="checked">Official page checked in the ${esc(c.added)} scan</span>` : ""}</dd>
+        <dt>Who</dt><dd><span class="pill ${routeCls}"><i class="sw"></i>${esc(routeLabel)}</span>${eligShort ? `<span class="who" title="${esc(elig)}">${esc(eligShort)}</span>` : ""}</dd>
         <dt>Award</dt><dd>${inline(c.award)}<br><span class="est" title="Largest per-award amount stated above; used for sorting by award size">${am === null ? "max per award: not stated" : "max per award ≈ " + fmtMoney(am)}</span></dd>
         <dt>Fit</dt><dd><span class="fit">${meter(c.score)}<span class="mono" style="font-size:12px">${c.score ?? "?"}/5</span></span><br>${esc(fitText)}</dd>
         <dt>Team</dt><dd>${inline(c.team)}</dd>
       </dl>
+      ${saved ? `<div class="track">
+        <label for="st-${i}">Progress</label>
+        <select id="st-${i}" data-state="${i}">${TRACK_STATES.map(x => `<option${x === (t.state || TRACK_STATES[0]) ? " selected" : ""}>${x}</option>`).join("")}</select>
+        <input type="text" data-note="${i}" value="${esc(t.note || "")}" placeholder="My next step or note…" aria-label="My note for this call" maxlength="300">
+      </div>` : ""}
       <div class="actions">
         <button class="btn primary" data-doc="${esc(c.source)}" data-anchor="${esc(c.section)}">Read report</button>
         ${c.nIdeas ? `<button class="btn" data-ideas="${i}">Ideas (${c.nIdeas})</button>` : `<button class="btn" disabled title="No ideas screened for this call yet">No ideas yet</button>`}
         ${c.link ? `<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">Official page ↗</a>` : ""}
+        <button class="btn${saved ? " saved" : ""}" data-save="${i}" aria-pressed="${saved}" title="${saved ? "Remove from my list" : "Save to my list (this browser only)"}">${saved ? "★ Saved" : "☆ Save"}</button>
+        ${steps.length ? `<button class="btn" data-ics="${i}" title="Download ${plural(steps.length, "upcoming date")} as a calendar file">+ Calendar</button>` : ""}
       </div>
     </article>`;
-  }).join("") : `<div class="empty">No calls match these filters.</div>`;
+  }).join("") : `<div class="empty">${mine && !DATA.calls.some(isSaved) ? "Your list is empty. Press ☆ Save on a call to add it." : "No calls match these filters."}</div>`;
   $$("#callCards [data-doc]").forEach(b => b.addEventListener("click", () => openDoc(b.dataset.doc, b.dataset.anchor)));
+  $$("#callCards [data-save]").forEach(b => b.addEventListener("click", () => {
+    const c = items[+b.dataset.save].c, k = callKey(c);
+    if (isSaved(c)) {
+      if (SAVED[k].note && !confirm("Remove this call and its note from your list?")) return;
+      delete SAVED[k];
+    } else SAVED[k] = { state: TRACK_STATES[0], note: "", saved: new Date().toISOString().slice(0, 10) };
+    persistSaved(); updateMineCount(); renderCalls(); renderCalendar();
+  }));
+  $$("#callCards [data-state]").forEach(sel => sel.addEventListener("change", () => {
+    const k = callKey(items[+sel.dataset.state].c);
+    if (SAVED[k]) { SAVED[k].state = sel.value; persistSaved(); }
+  }));
+  $$("#callCards [data-note]").forEach(inp => inp.addEventListener("input", () => {
+    const k = callKey(items[+inp.dataset.note].c);
+    if (SAVED[k]) { SAVED[k].note = inp.value; persistSaved(); }
+  }));
+  $$("#callCards [data-ics]").forEach(b => b.addEventListener("click", () => {
+    const c = items[+b.dataset.ics].c;
+    download(`deadline-${hashKey(callKey(c))}.ics`, "text/calendar;charset=utf-8", buildIcs(callSteps(c)));
+  }));
   $$("#callCards [data-ideas]").forEach(b => b.addEventListener("click", () => {
     $("#ideaCall").value = "";
     $("#ideaSearch").value = "";
@@ -787,6 +968,51 @@ function renderCalls() {
     renderIdeas();
     showTab("ideas", true);
     window.scrollTo({ top: $(".tabs").offsetTop - 8 });
+  }));
+}
+
+// ---------- calendar ----------
+function calendarSteps() {
+  const mine = $("#calMine").getAttribute("aria-pressed") === "true";
+  const fedOnly = $("#calFed").getAttribute("aria-pressed") === "true";
+  return DATA.calls.filter(c => callStatus(c).open)
+    .filter(c => !mine || isSaved(c))
+    .filter(c => !fedOnly || isFederal(c))
+    .flatMap(callSteps)
+    .sort((a, b) => a.date.localeCompare(b.date) || shortName(a.c).localeCompare(shortName(b.c)));
+}
+const fmtMonth = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
+const fmtDay = new Intl.DateTimeFormat("en-US", { weekday: "short" });
+function renderCalendar() {
+  const steps = calendarSteps();
+  $("#nCal").textContent = DATA.calls.filter(c => callStatus(c).open).flatMap(callSteps).length;
+  $("#calCount").textContent = plural(steps.length, "date");
+  $("#icsAll").disabled = !steps.length;
+  let month = "", html = "";
+  steps.forEach((s, i) => {
+    const d = parseDate(s.date), m = fmtMonth.format(d), n = daysUntil(s.date);
+    if (m !== month) { month = m; html += `<h3 class="cal-month">${esc(m)}</h3>`; }
+    const fed = isFederal(s.c), t = SAVED[callKey(s.c)];
+    html += `<div class="cal-row">
+      <div class="cal-date">${esc(fmtShort.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
+      <div class="cal-days${n <= SOON_DAYS ? " soon" : ""}">${n === 0 ? "today" : n + " d"}</div>
+      <div class="cal-what">
+        <div class="stage">${esc(s.stage)}${s.detail ? ` · <span style="text-transform:none;letter-spacing:0;font-weight:500">${esc(s.detail)}</span>` : ""}</div>
+        <div class="name">${esc(shortName(s.c))} <span class="pills">${fed ? `<span class="pill p-fed"><i class="sw"></i>Federal</span>` : ""}${t ? `<span class="pill p-soon"><i class="sw"></i>★ ${esc(t.state || "Saved")}</span>` : ""}</span></div>
+        <div class="sub">${esc(plain(s.c.program))} · ${esc(plain(s.c.sponsor))}</div>
+      </div>
+      <div class="cal-act">
+        ${s.c.link ? `<a class="btn" href="${esc(s.c.link)}" target="_blank" rel="noopener">Official ↗</a>` : ""}
+        <button class="btn" data-doc="${esc(s.c.source)}" data-anchor="${esc(s.c.section)}">Report</button>
+        <button class="btn" data-cal-ics="${i}" title="Add this date to your calendar">+ .ics</button>
+      </div>
+    </div>`;
+  });
+  $("#calList").innerHTML = html || `<div class="empty">No upcoming dates for these filters.</div>`;
+  $$("#calList [data-doc]").forEach(b => b.addEventListener("click", () => openDoc(b.dataset.doc, b.dataset.anchor)));
+  $$("#calList [data-cal-ics]").forEach(b => b.addEventListener("click", () => {
+    const s = steps[+b.dataset.calIcs];
+    download(`deadline-${s.date}.ics`, "text/calendar;charset=utf-8", buildIcs([s]));
   }));
 }
 
@@ -931,8 +1157,15 @@ fetch("data.json", { cache: "no-store" })
     DATA.ideas.forEach(i => { i.vk = verdictKey(i.verdict); i.group = groupKey(i.call); });
     linkIdeasToCalls();
     renderHeader(); renderTiles(); renderRunway();
-    renderCalls(); fillIdeaCalls(); renderVerdictBars(); renderIdeas(); renderCollab(); renderLog(); renderReports();
+    updateMineCount();
+    renderCalls(); renderCalendar(); fillIdeaCalls(); renderVerdictBars(); renderIdeas(); renderCollab(); renderLog(); renderReports();
     $("#callSearch").addEventListener("input", renderCalls);
+    toggle($("#cMine"), renderCalls);
+    $("#callRoute").addEventListener("change", renderCalls);
+    $("#exportCsv").addEventListener("click", exportCsv);
+    toggle($("#calMine"), renderCalendar);
+    toggle($("#calFed"), renderCalendar);
+    $("#icsAll").addEventListener("click", () => download("funding-deadlines.ics", "text/calendar;charset=utf-8", buildIcs(calendarSteps())));
     $("#callSort").value = callSort;
     $("#callSort").addEventListener("change", e => {
       callSort = e.target.value;
