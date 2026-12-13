@@ -37,8 +37,9 @@ Never edit files under `talent-pool/resources/` as part of this sync.
 ## Tracker Website Rule
 
 `docs/` is the funding tracker website (GitHub Pages). `docs/index.html` is
-static; `docs/data.json` is generated from `funding/` and
-`talent-pool/collaborators.md` by `scripts/build_site.py`.
+static; `docs/data.json` is generated from `funding/` (scan files, monthly
+summaries, `funding/watch-list.md`) and `talent-pool/collaborators.md` by
+`scripts/build_site.py`.
 
 - The website updates with every repository update: the workflow
   `.github/workflows/pages.yml` runs `scripts/build_site.py` on every push
@@ -54,7 +55,8 @@ static; `docs/data.json` is generated from `funding/` and
   excludes personal details).
 - If the scan file layout changes (table headers such as "Next Deadline |
   Sponsor | Program | Award Size", "Call | Idea | Verdict", "# | Idea | ... |
-  Verdict", the `- Eligibility:` bullet in Call Notes, or the registry "Name"
+  Verdict", the `- Eligibility:` bullet in Call Notes, the watch list
+  "Expected Opening | Sponsor | Program" table, or the registry "Name"
   tables), update `scripts/build_site.py` so the website keeps parsing them.
 
 ## Funding Call Scan Rule
@@ -131,6 +133,9 @@ each scan as a dated file in `funding/`. Any field or sponsor type is allowed
    "not stated" or "not verified" for a date that could not be confirmed, so
    the website can list every step and flag dates to confirm. The monthly summary in `funding/summaries/`
    shows the content to expect. Never edit or delete earlier scan files.
+   Instead of a long watch list in the scan file, update the permanent
+   watch list (see "Watch List Rule") and add a short "Watch list changes"
+   section that names the rows added, opened, or dropped in this scan.
 6. Append every call in the new scan file to `funding/seen-calls.md` (date,
    sponsor, program, solicitation number, URL, scan file). Only the cleanup
    rule changes or removes rows.
@@ -138,12 +143,48 @@ each scan as a dated file in `funding/`. Any field or sponsor type is allowed
    "Funding Idea Rule" below, and write them into the scan file right after
    each call.
 8. Write everything in English. Run `python3 scripts/build_site.py`. Commit
-   `docs/data.json`, the scan file, the index, the
+   `docs/data.json`, the scan file, the index, `funding/watch-list.md`, the
    research notes folder, and any change to `talent-pool/collaborators.md`
    together with a message like
    `Funding call scan (YYYY-MM-DD): N new calls, M ideas` and push. If nothing
    new qualifies, still write the scan file stating that no new calls were
    found, and commit.
+
+## Watch List Rule
+
+`funding/watch-list.md` is the permanent list of programs that suit the
+talent pool but are not open yet, so that no future round is missed. The
+website shows its active rows as "Not open yet" and puts expected opening
+months in its calendar.
+
+1. A row belongs on the list when all of these hold: the program would
+   score 4-5 for Hao Lab relevance under the Funding Call Scan Rule; a UT
+   Knoxville assistant professor could take part as PI or co-PI (or through
+   a named route such as a consortium affiliation); it is not open now; and
+   a next round is plausible within about 12 months (a forecast, a teaming
+   list, an announced round without dates, or a recurring program whose next
+   round is not posted). Health-led or other programs that Hao Lab could not
+   lead stay off.
+2. Table columns: Expected Opening (`YYYY-MM (expected)` only when an
+   official source states or strongly implies the month, else "Not
+   announced") | Sponsor | Program | Last Round / Expected Terms | Hao Lab Fit
+   (score) | Watch Status | Official Page | Added | Last Checked. Take every
+   fact from the official page; write "not stated" when missing, and add
+   "(could not verify: reason)" when the page is blocked.
+3. Every funding scan re-checks every active row on its official page and
+   updates Watch Status, Expected Opening and Last Checked. It adds new
+   programs that meet step 1 (found while searching, or recurring programs
+   whose round just closed), with Added set to the scan date.
+4. When a row's program opens: if it meets all the Funding Call Scan Rule
+   criteria, report it as a new call in that scan (with ideas and
+   collaborators, and a `seen-calls.md` row) and set Watch Status to
+   "Opened: reported in YYYY-MM-DD.md". If it opens but does not qualify,
+   set "Dropped: <reason>". Set "Dropped: <reason>" too when a program ends
+   or its fit falls below 4. Opened and Dropped rows are hidden on the
+   website; the monthly cleanup lists them for removal and removes them only
+   with the user's approval.
+5. Watch-list rows are not reported calls, so they are not added to
+   `seen-calls.md` until they open and are reported.
 
 ## Funding Idea Rule
 
@@ -282,8 +323,9 @@ that is still open is kept in a monthly summary.
    (kept) and which are closed (removed); the files that would be deleted
    with them (notes of closed calls under `funding/ideas/YYYY-MM-DD/`); the
    `funding/seen-calls.md` rows that would be removed (closed calls only);
-   and the 3 scan files that would be kept. Do not delete anything in the
-   same turn as the request.
+   the Opened and Dropped rows of `funding/watch-list.md` that would be
+   removed; and the 3 scan files that would be kept. Do not delete anything
+   in the same turn as the request.
 4. A scheduled prompt, this rule, an earlier approval, or any message other
    than the user's own explicit reply to this request does NOT count as
    approval. Each month needs its own fresh approval.
@@ -299,7 +341,8 @@ that is still open is kept in a monthly summary.
      folder, if it becomes empty).
    - In `funding/seen-calls.md`, point the rows of open calls to the summary
      (Scan File `summaries/YYYY-MM.md`) and delete the rows of closed calls.
-   - Delete the approved scan files with `git rm`.
+   - Delete the approved scan files with `git rm`, and remove the approved
+     Opened and Dropped rows from `funding/watch-list.md`.
    - Run `python3 scripts/build_site.py`.
    - Commit everything together (`Remove old funding scans (YYYY-MM-DD)`) and
      push. If the user approves only some scan files, handle only those.

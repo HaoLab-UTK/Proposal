@@ -397,6 +397,7 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
     <div class="toolbar">
       <input type="search" id="callSearch" placeholder="Search sponsor, program, team…" aria-label="Search calls">
       <button class="chip" id="cOpen" data-cstatus="open" aria-pressed="true"><i class="sw" style="background:var(--good)"></i>Open</button>
+      <button class="chip" id="cWatch" aria-pressed="true" title="Programs that suit the lab but are not open yet (watch list)"><i class="sw" style="background:var(--s1)"></i>Not open yet</button>
       <button class="chip" id="cClosed" data-cstatus="closed" aria-pressed="false"><i class="sw" style="background:var(--line-strong)"></i>Closed</button>
       <button class="chip" id="cMine" aria-pressed="false" title="Show only the calls you saved in this browser">★ My list <span class="mono" id="nMine">0</span></button>
       <select id="callRoute" aria-label="Filter by who can apply">
@@ -426,11 +427,12 @@ dialog::backdrop { background: rgba(6, 14, 18, .5); }
     <div class="toolbar">
       <button class="chip" id="calMine" aria-pressed="false">★ My list only</button>
       <button class="chip" id="calFed" aria-pressed="false">Federal only</button>
+      <button class="chip" id="calWatch" aria-pressed="true" title="Add the expected opening month of watch-list programs">Expected openings</button>
       <button class="btn primary" id="icsAll" type="button">Download calendar (.ics)</button>
       <span class="count" id="calCount"></span>
     </div>
     <div class="panel"><div id="calList"></div></div>
-    <p class="note-box">Every upcoming step of every open call (LOI, pre-proposal, full proposal, internal deadlines when the report gives them), taken from the scan reports. The .ics file adds all-day events with a reminder 7 days ahead; import it into Outlook, Google or Apple Calendar. Always confirm dates on the official page: university internal and nomination deadlines usually come earlier.</p>
+    <p class="note-box">Every upcoming step of every open call (LOI, pre-proposal, full proposal, internal deadlines when the report gives them), taken from the scan reports. "Expected openings" are watch-list programs placed on the first day of the month they are expected to open. The .ics file adds all-day events with a reminder 7 days ahead; import it into Outlook, Google or Apple Calendar. Always confirm dates on the official page: university internal and nomination deadlines usually come earlier.</p>
   </section>
 
   <section data-panel="ideas" class="stack" role="tabpanel" aria-labelledby="tab-ideas" hidden>
@@ -576,7 +578,20 @@ try { SAVED = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}") || {}; } catch 
 function persistSaved() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVED)); } catch (e) {} }
 function callKey(c) { return c.link || `${plain(c.sponsor)}|${plain(c.program)}`; }
 const isSaved = c => Object.prototype.hasOwnProperty.call(SAVED, callKey(c));
-function updateMineCount() { $("#nMine").textContent = DATA.calls.filter(isSaved).length; }
+function updateMineCount() { $("#nMine").textContent = [...DATA.calls, ...WATCH].filter(isSaved).length; }
+
+// ---------- watch list (suitable programs that are not open yet) ----------
+let WATCH = [];
+const fmtMonthShort = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" });
+function toWatchCall(w) {
+  return { ...w, watch: true, deadline_text: w.expected_text, dates: [], rolling: false, award: w.terms, team: "", route: "" };
+}
+function watchStep(c) {
+  if (!c.expected) return null;
+  const date = c.expected + "-01";
+  if (daysUntil(date) < -31) return null; // expected month long past: the row needs a recheck, not a reminder
+  return { c, date, stage: "Expected to open", detail: "check the official page", expected: true };
+}
 
 // ---------- dated steps (LOI, pre-proposal, full proposal, internal) ----------
 function callSteps(c) {
@@ -627,8 +642,11 @@ function buildIcs(steps) {
 }
 const csvCell = v => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 function exportCsv() {
-  const rows = DATA.calls.filter(isSaved).map(c => {
-    const s = callStatus(c), t = SAVED[callKey(c)] || {};
+  const rows = [...DATA.calls, ...WATCH].filter(isSaved).map(c => {
+    const t = SAVED[callKey(c)] || {};
+    if (c.watch) return [plain(c.program), plain(c.sponsor), c.expected ? c.expected + " (expected)" : "not announced", plain(c.expected_text),
+      "Not open yet: " + plain(c.status), "", t.state || "", t.note || "", c.link || "", REPO + c.source];
+    const s = callStatus(c);
     return [plain(c.program), plain(c.sponsor), s.next || (s.open ? "no fixed date" : "closed"), plain(c.deadline_text), s.label,
       ROUTE[routeOf(c)][0], t.state || "", t.note || "", c.link || "", REPO + c.source];
   });
@@ -648,6 +666,10 @@ function groupKey(name) {
 }
 function tokens(s) { return (plain(s).toLowerCase().match(/[a-z0-9]{3,}/g) || []); }
 function shortName(c) {
+  if (c.watch) {
+    const p = plain(c.program).split(/\s[(—]|,\s/)[0].trim();
+    return p.length > 52 ? p.slice(0, 50).replace(/\s+\S*$/, "") + "…" : p;
+  }
   const groups = [...new Set(DATA.ideas.filter(i => i.source === c.source).map(i => i.group))];
   const words = new Set(tokens(`${c.program} ${c.sponsor} ${c.number || ""}`));
   let best = "", score = 0;
@@ -735,7 +757,7 @@ function renderTiles() {
   const past = DATA.collaborators.filter(p => p.status === "Past collaborator").length;
   const rec = DATA.collaborators.filter(p => p.status === "Recommended").length;
   const tiles = [
-    ["Open calls", `${open.length}`, `of ${calls.length} tracked · ${rolling} with no fixed date`],
+    ["Open calls", `${open.length}`, `${rolling} with no fixed date · ${WATCH.length} not open yet`],
     ["Next deadline", nextUp ? (nextUp.s.days === 0 ? "Today" : `${nextUp.s.days}<small>days</small>`) : "—",
       nextUp ? `${shortName(nextUp.c)} · ${fmtShort.format(parseDate(nextUp.s.next))}` : "No dated deadline"],
     ["Ideas to pursue", `${pursue}`, `of ${full.length} ideas screened`],
@@ -938,7 +960,67 @@ function renderCalls() {
         ${steps.length ? `<button class="btn" data-ics="${i}" title="Download ${plural(steps.length, "upcoming date")} as a calendar file">+ Calendar</button>` : ""}
       </div>
     </article>`;
-  }).join("") : `<div class="empty">${mine && !DATA.calls.some(isSaved) ? "Your list is empty. Press ☆ Save on a call to add it." : "No calls match these filters."}</div>`;
+  }).join("") : "";
+  // Not open yet: watch-list programs, always after the open and closed calls.
+  const watchOn = $("#cWatch").getAttribute("aria-pressed") === "true";
+  const wItems = !watchOn || route ? [] : WATCH
+    .filter(c => !mine || isSaved(c))
+    .filter(c => !q || plain([c.sponsor, c.program, c.terms, c.fit, c.status].join(" ")).toLowerCase().includes(q))
+    .sort((a, b) => (a.expected || "9999").localeCompare(b.expected || "9999") || (isFederal(b) - isFederal(a)));
+  const wHtml = wItems.map((c, j) => {
+    const fed = isFederal(c), saved = isSaved(c), t = SAVED[callKey(c)] || {};
+    const fitText = plain(c.fit).replace(/;\s*\d\s*$/, "");
+    const right = c.expected
+      ? `<div class="days"><span>expected</span><b style="font-size:16px">${esc(fmtMonthShort.format(parseDate(c.expected + "-01")))}</b></div>`
+      : `<div class="days"><span>date not announced</span></div>`;
+    return `<article class="card${fed ? " fed" : ""}">
+      <div class="card-top"><span class="pills">${fed ? `<span class="pill p-fed"><i class="sw"></i>Federal</span>` : ""}<span class="pill p-upcoming"><i class="sw"></i>Not open yet</span></span>${right}</div>
+      <h3>${inline(c.program)}</h3>
+      <div class="sponsor">${inline(c.sponsor)}</div>
+      <dl>
+        <dt>Status</dt><dd>${inline(c.status)}<span class="checked">Last checked ${esc(c.checked || "?")} · on the list since ${esc(c.added || "?")}</span></dd>
+        <dt>Expected</dt><dd>${inline(c.expected_text)}</dd>
+        <dt>Terms</dt><dd>${inline(c.terms)}</dd>
+        <dt>Fit</dt><dd><span class="fit">${meter(c.score)}<span class="mono" style="font-size:12px">${c.score ?? "?"}/5</span></span><br>${esc(fitText)}</dd>
+      </dl>
+      ${saved ? `<div class="track">
+        <label for="wst-${j}">Progress</label>
+        <select id="wst-${j}" data-wstate="${j}">${TRACK_STATES.map(x => `<option${x === (t.state || TRACK_STATES[0]) ? " selected" : ""}>${x}</option>`).join("")}</select>
+        <input type="text" data-wnote="${j}" value="${esc(t.note || "")}" placeholder="My next step or note…" aria-label="My note for this program" maxlength="300">
+      </div>` : ""}
+      <div class="actions">
+        <button class="btn primary" data-doc="${esc(c.source)}" data-anchor="${esc(plain(c.program).slice(0, 40))}">Watch list</button>
+        ${c.link ? `<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">Official page ↗</a>` : ""}
+        <button class="btn${saved ? " saved" : ""}" data-wsave="${j}" aria-pressed="${saved}" title="${saved ? "Remove from my list" : "Save to my list (this browser only)"}">${saved ? "★ Saved" : "☆ Save"}</button>
+        ${watchStep(c) ? `<button class="btn" data-wics="${j}" title="Add a reminder for the expected opening month">+ Reminder</button>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+  const wHead = wItems.length ? `<div class="group-head"><h3>Not open yet · watch list</h3><span>${plural(wItems.length, "program")} that suit the lab; re-checked every scan and reported as new calls once they open</span></div>` : "";
+  $("#callCards").insertAdjacentHTML("beforeend", wHead + wHtml);
+  $("#callCount").textContent = plural(items.length, "call") + (wItems.length ? ` · ${wItems.length} not open yet` : "");
+  if (!items.length && !wItems.length)
+    $("#callCards").innerHTML = `<div class="empty">${mine && ![...DATA.calls, ...WATCH].some(isSaved) ? "Your list is empty. Press ☆ Save on a call to add it." : "No calls match these filters."}</div>`;
+  $$("#callCards [data-wsave]").forEach(b => b.addEventListener("click", () => {
+    const c = wItems[+b.dataset.wsave], k = callKey(c);
+    if (isSaved(c)) {
+      if (SAVED[k].note && !confirm("Remove this program and its note from your list?")) return;
+      delete SAVED[k];
+    } else SAVED[k] = { state: TRACK_STATES[0], note: "", saved: new Date().toISOString().slice(0, 10) };
+    persistSaved(); updateMineCount(); renderCalls(); renderCalendar();
+  }));
+  $$("#callCards [data-wstate]").forEach(sel => sel.addEventListener("change", () => {
+    const k = callKey(wItems[+sel.dataset.wstate]);
+    if (SAVED[k]) { SAVED[k].state = sel.value; persistSaved(); }
+  }));
+  $$("#callCards [data-wnote]").forEach(inp => inp.addEventListener("input", () => {
+    const k = callKey(wItems[+inp.dataset.wnote]);
+    if (SAVED[k]) { SAVED[k].note = inp.value; persistSaved(); }
+  }));
+  $$("#callCards [data-wics]").forEach(b => b.addEventListener("click", () => {
+    const c = wItems[+b.dataset.wics];
+    download(`expected-${c.expected}.ics`, "text/calendar;charset=utf-8", buildIcs([watchStep(c)]));
+  }));
   $$("#callCards [data-doc]").forEach(b => b.addEventListener("click", () => openDoc(b.dataset.doc, b.dataset.anchor)));
   $$("#callCards [data-save]").forEach(b => b.addEventListener("click", () => {
     const c = items[+b.dataset.save].c, k = callKey(c);
@@ -975,10 +1057,12 @@ function renderCalls() {
 function calendarSteps() {
   const mine = $("#calMine").getAttribute("aria-pressed") === "true";
   const fedOnly = $("#calFed").getAttribute("aria-pressed") === "true";
-  return DATA.calls.filter(c => callStatus(c).open)
-    .filter(c => !mine || isSaved(c))
-    .filter(c => !fedOnly || isFederal(c))
-    .flatMap(callSteps)
+  const withWatch = $("#calWatch").getAttribute("aria-pressed") === "true";
+  const steps = DATA.calls.filter(c => callStatus(c).open).flatMap(callSteps);
+  if (withWatch) steps.push(...WATCH.map(watchStep).filter(Boolean));
+  return steps
+    .filter(st => !mine || isSaved(st.c))
+    .filter(st => !fedOnly || isFederal(st.c))
     .sort((a, b) => a.date.localeCompare(b.date) || shortName(a.c).localeCompare(shortName(b.c)));
 }
 const fmtMonth = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
@@ -986,7 +1070,8 @@ const fmtDay = new Intl.DateTimeFormat("en-US", { weekday: "short" });
 function renderCalendar() {
   const steps = calendarSteps();
   $("#nCal").textContent = DATA.calls.filter(c => callStatus(c).open).flatMap(callSteps).length;
-  $("#calCount").textContent = plural(steps.length, "date");
+  const nExp = steps.filter(st => st.expected).length;
+  $("#calCount").textContent = plural(steps.length - nExp, "date") + (nExp ? ` · ${nExp} expected openings` : "");
   $("#icsAll").disabled = !steps.length;
   let month = "", html = "";
   steps.forEach((s, i) => {
@@ -994,8 +1079,8 @@ function renderCalendar() {
     if (m !== month) { month = m; html += `<h3 class="cal-month">${esc(m)}</h3>`; }
     const fed = isFederal(s.c), t = SAVED[callKey(s.c)];
     html += `<div class="cal-row">
-      <div class="cal-date">${esc(fmtShort.format(d))}<small>${esc(fmtDay.format(d))}</small></div>
-      <div class="cal-days${n <= SOON_DAYS ? " soon" : ""}">${n === 0 ? "today" : n + " d"}</div>
+      <div class="cal-date">${s.expected ? esc(fmtMonthShort.format(d)) + "<small>expected</small>" : esc(fmtShort.format(d)) + `<small>${esc(fmtDay.format(d))}</small>`}</div>
+      <div class="cal-days${!s.expected && n <= SOON_DAYS ? " soon" : ""}">${s.expected ? (n <= 0 ? "due now" : "~" + n + " d") : n === 0 ? "today" : n + " d"}</div>
       <div class="cal-what">
         <div class="stage">${esc(s.stage)}${s.detail ? ` · <span style="text-transform:none;letter-spacing:0;font-weight:500">${esc(s.detail)}</span>` : ""}</div>
         <div class="name">${esc(shortName(s.c))} <span class="pills">${fed ? `<span class="pill p-fed"><i class="sw"></i>Federal</span>` : ""}${t ? `<span class="pill p-soon"><i class="sw"></i>★ ${esc(t.state || "Saved")}</span>` : ""}</span></div>
@@ -1003,7 +1088,7 @@ function renderCalendar() {
       </div>
       <div class="cal-act">
         ${s.c.link ? `<a class="btn" href="${esc(s.c.link)}" target="_blank" rel="noopener">Official ↗</a>` : ""}
-        <button class="btn" data-doc="${esc(s.c.source)}" data-anchor="${esc(s.c.section)}">Report</button>
+        <button class="btn" data-doc="${esc(s.c.source)}" data-anchor="${esc(s.c.watch ? plain(s.c.program).slice(0, 40) : s.c.section)}">${s.c.watch ? "Watch list" : "Report"}</button>
         <button class="btn" data-cal-ics="${i}" title="Add this date to your calendar">+ .ics</button>
       </div>
     </div>`;
@@ -1140,9 +1225,9 @@ function renderReports() {
     const n = DATA.calls.filter(c => c.source === d.file).length;
     const m = DATA.ideas.filter(i => i.source === d.file).length;
     return `<article class="report">
-      <div class="card-top"><span class="pill ${d.kind === "summary" ? "p-past" : "p-rec"}"><i class="sw"></i>${d.kind === "summary" ? "Monthly summary" : "Scan"}</span><span class="date">${esc(d.date || d.file.split("/").pop().replace(".md", ""))}</span></div>
+      <div class="card-top"><span class="pill ${d.kind === "summary" ? "p-past" : d.kind === "watch" ? "p-upcoming" : "p-rec"}"><i class="sw"></i>${d.kind === "summary" ? "Monthly summary" : d.kind === "watch" ? "Watch list" : "Scan"}</span><span class="date">${esc(d.date || d.file.split("/").pop().replace(".md", ""))}</span></div>
       <h3>${esc(d.title)}</h3>
-      <div class="facts">${plural(n, "call")} · ${plural(m, "idea")}</div>
+      <div class="facts">${d.kind === "watch" ? `${plural(WATCH.length, "program")} not open yet` : `${plural(n, "call")} · ${plural(m, "idea")}`}</div>
       <div class="actions"><button class="btn primary" data-doc="${esc(d.file)}">Read</button><a class="btn" href="${REPO + d.file}" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>`;
   }).join("");
@@ -1155,12 +1240,15 @@ fetch("data.json", { cache: "no-store" })
   .then(d => {
     DATA = d;
     DATA.ideas.forEach(i => { i.vk = verdictKey(i.verdict); i.group = groupKey(i.call); });
+    WATCH = (DATA.watch || []).filter(w => w.active).map(toWatchCall);
     linkIdeasToCalls();
     renderHeader(); renderTiles(); renderRunway();
     updateMineCount();
     renderCalls(); renderCalendar(); fillIdeaCalls(); renderVerdictBars(); renderIdeas(); renderCollab(); renderLog(); renderReports();
     $("#callSearch").addEventListener("input", renderCalls);
     toggle($("#cMine"), renderCalls);
+    toggle($("#cWatch"), renderCalls);
+    toggle($("#calWatch"), renderCalendar);
     $("#callRoute").addEventListener("change", renderCalls);
     $("#exportCsv").addEventListener("click", exportCsv);
     toggle($("#calMine"), renderCalendar);

@@ -3,7 +3,7 @@
 Usage:
     python scripts/build_site.py
 
-Reads the scan files, monthly summaries, call index and collaborator registry
+Reads the scan files, monthly summaries, watch list, call index and collaborator registry
 and writes docs/data.json, which docs/index.html renders. Run it whenever
 those files change and commit docs/data.json in the same commit.
 """
@@ -194,6 +194,49 @@ def parse_doc(path, kind):
     }, calls, ideas
 
 
+def parse_watch():
+    """Programs that suit the lab but are not open yet (funding/watch-list.md)."""
+    path = FUNDING / "watch-list.md"
+    if not path.exists():
+        return None, []
+    text = path.read_text(encoding="utf-8")
+    items = []
+    for heading, header, rows in tables(text):
+        if header[:3] != ["Expected Opening", "Sponsor", "Program"]:
+            continue
+        for r in rows:
+            expected = r["Expected Opening"]
+            month = re.search(r"\b(\d{4}-\d{2})\b", expected)
+            status = r.get("Watch Status", "")
+            items.append(
+                {
+                    "expected_text": expected,
+                    "expected": month.group(1) if month else "",
+                    "sponsor": r["Sponsor"],
+                    "program": r["Program"],
+                    "terms": r.get("Last Round / Expected Terms", ""),
+                    "fit": r.get("Hao Lab Fit (score)", ""),
+                    "score": fit_score(r.get("Hao Lab Fit (score)", "")),
+                    "status": status,
+                    "active": not re.match(r"\W*(opened|dropped)", status, re.I),
+                    "link": first_link(r.get("Official Page", "")),
+                    "added": r.get("Added", ""),
+                    "checked": r.get("Last Checked", ""),
+                    "source": path.relative_to(REPO_ROOT).as_posix(),
+                    "section": heading,
+                }
+            )
+    title = text.splitlines()[0].lstrip("# ").strip() if text else "Watch list"
+    doc = {
+        "file": path.relative_to(REPO_ROOT).as_posix(),
+        "kind": "watch",
+        "title": title,
+        "date": "",
+        "markdown": text,
+    }
+    return doc, items
+
+
 def parse_seen():
     path = FUNDING / "seen-calls.md"
     rows = []
@@ -266,6 +309,10 @@ def main():
         calls += c
         ideas += i
 
+    watch_doc, watch = parse_watch()
+    if watch_doc:
+        docs.append(watch_doc)
+
     seen = parse_seen()
     for call in calls:
         for row in seen:
@@ -283,6 +330,7 @@ def main():
         "commit": head,
         "calls": calls,
         "ideas": ideas,
+        "watch": watch,
         "collaborators": parse_registry(),
         "docs": docs,
         "log": parse_log(),
@@ -290,7 +338,8 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(
-        f"Wrote {OUT.relative_to(REPO_ROOT)}: {len(calls)} calls, {len(ideas)} ideas, "
+        f"Wrote {OUT.relative_to(REPO_ROOT)}: {len(calls)} calls, {len(watch)} watch items, "
+        f"{len(ideas)} ideas, "
         f"{len(data['collaborators'])} collaborators, {len(docs)} documents, "
         f"{len(data['log'])} log entries"
     )
