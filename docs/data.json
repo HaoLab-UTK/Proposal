@@ -1,6 +1,6 @@
 {
- "built": "2026-12-13T21:35:40+00:00",
- "commit": "5f5d03d",
+ "built": "2026-12-16T14:11:12+00:00",
+ "commit": "7ef4834",
  "calls": [
   {
    "deadline_text": "2026-12-09 (full proposal emailed to the ISSE director; time and time zone not stated)",
@@ -41,6 +41,28 @@
    "route": "direct",
    "number": "DE-FOA-0003642",
    "first_reported": "2026-12-04"
+  },
+  {
+   "deadline_text": "LOI 2027-02-25, 21:00 UTC (window opens 2027-02-02); full application by invitation, Q2 2027 (date not stated)",
+   "dates": [
+    "2027-02-02",
+    "2027-02-25"
+   ],
+   "rolling": false,
+   "sponsor": "Internet Society Foundation",
+   "program": "Research Grant Program 2027 (theme \"Sustainable Internet Infrastructure\")",
+   "award": "Up to US$500,000 for institutions, up to 24 months; indirect costs capped at 25%; number of awards not stated",
+   "fit": "Theme asks about energy use and resource extraction of Internet infrastructure, who bears its environmental costs, and its impact on local markets and communities, which matches the data center local-footprint direction (2.1) and the climate-extremes work (2.2); Hao Lab can lead as the UT Knoxville primary applicant; 5",
+   "score": 5,
+   "team": "Yuefeng Hao (PI, IN1; IN2 only as an optional second LOI) with Gabe Schwartzman (UT Knoxville co-PI, IN1) and subaward co-PIs for Internet measurement (Ahmed Saeed for IN1; Ramakrishnan Durairajan for IN2); Yifan Gao, Shi Jin (students) (+ recommended collaborators below)",
+   "link": "https://www.isocfoundation.org/grant-programme/research-grant-programme/",
+   "added": "2026-12-16",
+   "source": "funding/2026-12-16.md",
+   "section": "New Calls",
+   "eligibility": "U.S. public universities (UT Knoxville is eligible), 501(c)(3) or equivalent nonprofits whose mission aligns with the Foundation's, and independent researchers with a postgraduate degree and publications; private institutions are not listed. Each project has **one primary applicant** that serves as the fiduciary; co-PIs are allowed, and collaborators may be personnel, contractors or sub-awardees. An applicant may submit several proposals if they are different projects with no overlap. The page states no internal pre-selection or institutional limit.",
+   "route": "direct",
+   "number": "not stated",
+   "first_reported": "2026-12-16"
   },
   {
    "deadline_text": "2026-11-12 (federal; TN institute internal deadline is earlier)",
@@ -615,6 +637,121 @@
    "verdict": "Drop",
    "why": "—",
    "source": "funding/2026-12-04.md"
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN1. Who bears the footprint of the Internet's new data centers? An open, multi-site method that measures the water, noise and land-market burdens of data centers on host communities in the Tennessee Valley and Southeast, conditioned on drought and heat, and links them to the host communities' own broadband access",
+   "verdict": "**Pursue** (primary LOI)",
+   "why": "Observation + econometrics + community engagement; county to regional; local governments, TDEC, residents",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN2. Compound hydro-climatic extremes and the Internet's physical chain: how flash drought, heatwaves and flash floods or landslides threaten data centers, interconnection points, fiber routes and cell sites in the Southeast, and which vulnerable communities lose service first and longest",
+   "verdict": "**Pursue** (optional second LOI, after the revisions listed below)",
+   "why": "Remote sensing + hazard modeling + network analysis; regional; emergency managers, broadband offices",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN3. Burden- and resilience-aware siting of Internet data centers: trade-off frontiers for planners from the students' robust siting models",
+   "verdict": "Revise: no siting model in an ISOC proposal (siting belongs to CMMI **C1**, CAREER **K1** and EPCL **P1**); IN1 and IN2 only publish the burden and hazard layers that planners can use",
+   "why": "Optimization / decision support; state",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN4. Drought-conditioned competition between data center cooling withdrawals and public water systems in Tennessee basins",
+   "verdict": "Revise: water strand of IN1 only; standalone it overlaps the funded USGS 104b grant, 104(b) **I1** and [Han et al. 2026](https://arxiv.org/abs/2603.02705)",
+   "why": "Hydrology; basin; utilities, TDEC",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN5. What local rules protect host communities? NLP extraction of noise, water, setback and community-benefit terms from local ordinances, moratoria and development agreements, linked to measured burdens",
+   "verdict": "Revise: small work package of IN1, limited to community-protection terms; overlaps Sloan **SL3**, CMMI **C3**, EPCL **P8** and the NLC tracker",
+   "why": "NLP / policy; national; local governments",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN6. Seeing the footprint from space: an open, imagery-based inventory of data center cooling type, backup generators and land conversion",
+   "verdict": "Revise: Aim 1 of IN1; a separate LOI only if IN1 drops facility characterization",
+   "why": "Remote sensing + computer vision; national; researchers, regulators",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN7. Heatwaves and network outages: heat thresholds for service loss from ERA5 or station data linked to IODA and FCC outage records",
+   "verdict": "Drop: heat-attributed outage records are sparse and proprietary; duplicates part of IN2",
+   "why": "Statistical observation; national",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN8. Post-Helene recovery of connectivity in Appalachia from satellite flood and landslide maps, IODA and speed tests",
+   "verdict": "Drop: [HABRI](https://www.benton.org/blog/which-communities-go-dark-storm) is already validated on Helene; keep Helene as an IN2 validation case",
+   "why": "Remote sensing + measurement; regional",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN9. Community-science sensor network for low-frequency noise and stream temperature, co-designed with residents near Tennessee data centers",
+   "verdict": "Revise: field component of IN1 with an acoustics partner (no acoustics expertise in the talent pool)",
+   "why": "Participatory observation; site; residents",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN10. Burden-aware geo-distributed workload scheduling away from water-, heat- or health-stressed sites",
+   "verdict": "Drop: already proposed by the Ren group ([arXiv 2412.06288](https://arxiv.org/abs/2412.06288); [arXiv 2603.02705](https://arxiv.org/abs/2603.02705)); tracked ideas **E4**, **P5**, **PW9** and **FA7** were dropped for the same reason; it serves operators more than communities",
+   "why": "Optimization / systems; national",
+   "source": "funding/2026-12-16.md",
+   "short": true
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN1. Who bears the footprint? Host-community water, noise, land-market and connectivity burdens of Internet data centers in the Tennessee Valley",
+   "verdict": "Pursue (primary LOI; IN6 as Aim 1, IN4, IN5, IN9 as work packages)",
+   "why": "PI holds the ISSE local-footprint grant and the USGS 104b TDEC data center grant; submitted data center water paper; flash-drought, heatwave and remote-sensing expertise; Gao's NLP and Jin's computer vision",
+   "source": "funding/2026-12-16.md"
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN2. Compound hydro-climatic extremes and the Internet's physical chain in the Southeast",
+   "verdict": "Pursue (optional second LOI, only with a networking co-PI and the scope cuts listed)",
+   "why": "FFAR flash-drought and flood remote-sensing tool (Co-PI); DOE/ORNL grant, E3SM regionally refined configuration and CIVE v1.0; wildfire-power grid work",
+   "source": "funding/2026-12-16.md"
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN6. Open imagery-based inventory of data center cooling, generators and land conversion",
+   "verdict": "Revise (Aim 1 of IN1)",
+   "why": "Shi Jin's inspection computer vision and infrared + LiDAR fusion; PI's multi-source remote sensing",
+   "source": "funding/2026-12-16.md"
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN3, IN4, IN5, IN9",
+   "verdict": "Revise (IN4, IN5, IN9 as IN1 work packages; IN3 as burden and hazard layers only)",
+   "why": "Students' siting papers; 104b TDEC grant; Gao's NLP",
+   "source": "funding/2026-12-16.md"
+  },
+  {
+   "call": "ISOC Foundation Research 2027",
+   "idea": "IN7, IN8, IN10",
+   "verdict": "Drop",
+   "why": "—",
+   "source": "funding/2026-12-16.md"
   },
   {
    "call": "USGS 104g (G27AS00164)",
@@ -1645,11 +1782,11 @@
    "terms": "About 50 program elements; element list not yet published. In the current ROSES-25, A.17 Hydrosphere includes a Terrestrial Hydrology subelement (Step-2 due 2027-01-28, open now). New Investigator terms not stated in the notice",
    "fit": "Remote-sensing ET and soil moisture, flash drought and hydrology (2.2), if ROSES-27 carries terrestrial hydrology or applied-sciences elements; 4",
    "score": 4,
-   "status": "Forecast: SMD says ROSES-27 will be released \"no later than January 2027\"",
+   "status": "Forecast: SMD says ROSES-27 will be released \"no later than January 2027\"; no ROSES-27 document posted as of 2026-12-16",
    "active": true,
    "link": "https://science.nasa.gov/researchers/solicitations/roses-2025/nasa-prepares-roses-27-to-advance-american-science-and-leadership-in-space/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1665,7 +1802,7 @@
    "active": true,
    "link": "https://secasc.ncsu.edu/2026/01/15/2026-project-opportunities/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1681,7 +1818,7 @@
    "active": true,
    "link": "https://www.nceas.ucsb.edu/morpho",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1697,23 +1834,23 @@
    "active": true,
    "link": "https://foundationfar.org/grants-funding/opportunities/new-innovator-in-food-agriculture-research-award-contingent-on-funding-availability/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
   {
-   "expected_text": "2027-04 (inferred from past cycles)",
-   "expected": "2027-04",
+   "expected_text": "2027-02 (expected; stated by ISOC Foundation)",
+   "expected": "2027-02",
    "sponsor": "Internet Society Foundation",
-   "program": "Research Grant Program 2027 (\"Greening the Internet\")",
+   "program": "Research Grant Program 2027 (\"Sustainable Internet Infrastructure\")",
    "terms": "2026 window 2026-04-07 to 2026-05-22; institutions up to US$500,000; public universities eligible, private institutions not; Fluxx registration at least 24 hours before the deadline. Theme: energy use, resource extraction and community impacts of Internet infrastructure",
    "fit": "Data center energy, water and land footprint and local impacts (2.1); 5",
    "score": 5,
-   "status": "Not posted (recurring); the Foundation's 2027 Action Plan (November 2026) does not name the research program, so continuation is not confirmed",
-   "active": true,
+   "status": "Opened: reported in 2026-12-16.md (LOIs 2027-02-02 to 2027-02-25)",
+   "active": false,
    "link": "https://www.isocfoundation.org/grant-programme/research-grant-programme/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1725,11 +1862,11 @@
    "terms": "2027 round (due 2026-12-09, closed): up to 5 grants of at most $60K, no F&A, calendar-year projects; UT faculty or staff PIs in multi-investigator, multi-disciplinary teams; one submission per PI; funded teams must submit external follow-on proposals through ISSE",
    "fit": "Extreme hydrologic events and resilient energy-water systems (2.1, 2.2); 4",
    "score": 4,
-   "status": "Not posted (recurring): the 2027 RFP was posted in November 2026 (could not verify today: isse.utk.edu returned a Cloudflare block; terms from the [2026-11-25 scan](2026-11-25.md))",
+   "status": "Not posted (recurring): the 2027 RFP was posted in November 2026 and FY27 winners are listed (verified on isse.utk.edu 2026-12-16)",
    "active": true,
    "link": "https://isse.utk.edu/opportunities-for-faculty-students-partners/seed-grants/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1741,11 +1878,11 @@
    "terms": "DE-FOA-0003612 FY26 Phase I applications were due 2026-05-01; Phase I $500K-$750K for 9 months; teams need partners from 2 of 3 categories (national lab or user facility; industry; university or nonprofit). Focus areas 10A Data Center Load Flexibility and 10B Data Center Thermal Management (incl. water use) are listed \"for FY26 and 27\" (Phase I only)",
    "fit": "Data center load flexibility, cooling and water use (2.1) with ORNL as lab partner (2.3); 5",
    "score": 5,
-   "status": "Announced, no date: \"In FY27, DOE plans to amend the RFA or to issue an alternative funding opportunity\"; the current RFA is open only for Phase II from FY26 Phase I awardees (due 2026-12-17)",
-   "active": true,
+   "status": "Dropped: Amendment 000004 (2026-12-16) extends DE-FOA-0003612 to 2027-09-30 only for FY27 Phase II applications from FY26 Phase I awardees with a \"Go\"; \"No other Phase I or Phase II applications will be considered under this RFA in FY27\", and the plan for a second Phase I competition was removed. Report a separate Genesis NOFO as a new call if one appears",
+   "active": false,
    "link": "https://science.osti.gov/grants/FOAs/Genesis-Mission",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1761,7 +1898,7 @@
    "active": true,
    "link": "https://science.osti.gov/early-career",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1777,7 +1914,7 @@
    "active": true,
    "link": "https://www.drought.gov/drought-research/coping-with-drought-competition",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1793,7 +1930,7 @@
    "active": true,
    "link": "https://science.osti.gov/-/media/ber/pdf/Funding/2026/BER-Dear-Colleague-Letter.pdf",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1805,11 +1942,11 @@
    "terms": "FY2026 NOFO USDA-NIFA-AFRI-011134 (posted 2025-08-01): relevant area deadlines 2025-12-04 to 2025-12-18 (A1401 Soil Health, A1411 Water Quantity and Quality, A1451 Landscape-Scale Production Systems, A1551 Precision Crop and Water Management, A1541 Data Science, A1651 Environmental and Natural Resource Economics); New Investigator seed grants up to $300K",
    "fit": "Drought, ET and soil-moisture decision support for agriculture (2.2, 2.4) with ML and optimization; 4",
    "score": 4,
-   "status": "Not posted (recurring): no FY2027 NOFO yet (last cycle's was posted in August)",
+   "status": "Not posted (recurring): no FY2027 NOFO yet (last cycle's was posted in August); the AFRI deadlines page says FY 2027 deadlines \"will be announced in all FY 2027 NOFOs\"",
    "active": true,
    "link": "https://www.nifa.usda.gov/grants/funding-opportunities/agriculture-food-research-initiative-foundational-applied-science",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1825,7 +1962,7 @@
    "active": true,
    "link": "https://www.nsf.gov/funding/opportunities/fire-fire-science-innovations-through-research-education",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1841,7 +1978,7 @@
    "active": true,
    "link": "https://exchange.energy.gov/Default.aspx#FoaIdf2c20094-e37d-48cb-a7cb-508c1d816c5f",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1857,7 +1994,7 @@
    "active": true,
    "link": "https://exchange.energy.gov/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1873,23 +2010,23 @@
    "active": true,
    "link": "https://www.grants.gov/search-results-detail/364012",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
   {
-   "expected_text": "Not announced",
-   "expected": "",
+   "expected_text": "2027-02 (inferred from past cycles)",
+   "expected": "2027-02",
    "sponsor": "LTER Network Office (at NCEAS)",
    "program": "2027 SPARC synthesis competition",
    "terms": "The 2026 RFP (2026-02-27) announces a 2027 SPARC competition with 2-3 awards; pays travel, logistics and analyst support for one in-person workshop at NCEAS plus virtual meetings; no salaries or new data collection; teams should include LTER researchers. The 2025 round was due 2025-04-09",
    "fit": "Cross-site synthesis of flash drought and heatwave effects on ET, carbon and recovery with flux data (2.2, 2.3); 4",
    "score": 4,
-   "status": "Announced, no date",
+   "status": "Announced, no date: \"We expect to fund 2-3 SPARC proposals in 2027\"; the Network Office releases one RFP a year (past RFPs 2025-03-30 and 2026-02-27)",
    "active": true,
    "link": "https://lternet.edu/stories/rfp-2026/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1905,7 +2042,7 @@
    "active": true,
    "link": "https://sloan.org/fellowships",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1921,7 +2058,7 @@
    "active": true,
    "link": "https://www.geoclash.org/small-grant-program-2026-2027/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1930,14 +2067,14 @@
    "expected": "",
    "sponsor": "National Alliance for Water Innovation (NAWI, DOE hub)",
    "program": "Regional Water Systems RFP (after RFI NAWI-5-2026)",
-   "terms": "RFP terms, eligibility and dates not stated; earlier RFPs NAWI-2-2021 and NAWI-3-2022",
+   "terms": "RFI NAWI-5-2026 (closed 2026-09-12) asked about regional studies of non-traditional and decentralized water sources and \"cross-sectoral benefits among water and electric power systems at the regional scale\"; RFP terms, eligibility and dates not stated; earlier RFPs NAWI-2-2021 and NAWI-3-2022",
    "fit": "Regional water portfolios under uncertainty and energy-water tradeoffs, incl. data center water demand (2.1, 2.4); 4",
    "score": 4,
-   "status": "Announced, no date: RFI only (could not verify the RFI text: the InfoReady portal needs JavaScript)",
+   "status": "Announced, no date: RFI only; no RFP posted (RFI text verified through the InfoReady portal record 2026-12-16)",
    "active": true,
    "link": "https://www.nawihub.org/funding/opportunities/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1953,7 +2090,7 @@
    "active": true,
    "link": "https://www.schmidtsciences.org/vicc/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1965,11 +2102,11 @@
    "terms": "Terms not stated (could not verify today)",
    "fit": "Data center water use and utility planning (2.1); 4",
    "score": 4,
-   "status": "Not posted (recurring) (could not verify: waterrf.org returned 403)",
+   "status": "Not posted (recurring) (could not verify: waterrf.org returned a Cloudflare 403 on 2026-12-13 and 2026-12-16)",
    "active": true,
    "link": "https://www.waterrf.org/research/funding-opportunities",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -1978,14 +2115,14 @@
    "expected": "",
    "sponsor": "Microsoft Research",
    "program": "Microsoft Research Fellowship 2027",
-   "terms": "The 2026 cycle (closed 2025-12-16) had an \"AI for clean electricity planning and deployment\" challenge, per the [2026-12-10 scan](2026-12-10.md); eligibility not re-verified today",
+   "terms": "2026 cycle: call 2025-11-04, deadline 2025-12-16 (closed); research challenge \"AI for clean electricity planning and deployment\" (data center power, interconnection queues, siting); faculty propose and name a PhD student; U.S. award $47,000 as an unrestricted gift",
    "fit": "AI for clean electricity planning, large loads and data center siting (2.1); 4",
    "score": 4,
-   "status": "Not posted (recurring) (could not verify: microsoft.com returned 403 or timed out)",
+   "status": "Not posted (recurring): no 2027 call by 2026-12-16 although the 2026 call opened 2025-11-04, so it may be late or discontinued",
    "active": true,
    "link": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   },
@@ -2001,7 +2138,7 @@
    "active": true,
    "link": "https://www.tn.gov/ecd/grants/additional-grants/federal-match-program.html",
    "added": "2026-12-13",
-   "checked": "2026-12-13",
+   "checked": "2026-12-16",
    "source": "funding/watch-list.md",
    "section": "Programs"
   }
@@ -2430,7 +2567,7 @@
    "affiliation": "Howard H. Baker Jr. School of Public Policy and Public Affairs and Dept. of Economics, University of Tennessee, Knoxville; Director, Center for Energy, Transportation, and Environmental Policy",
    "expertise": "Environmental, natural-resource and energy economics; risk and uncertainty in energy policy; electric utility investments; TVA advisory groups",
    "evidence": "[Baker School profile](https://baker.utk.edu/charles-b-sims/) (partly verified); [CETEP page](https://baker.utk.edu/cetep/); moderator of the Baker School nuclear forum ([ANS news](https://www.ans.org/news/article-5349/recap-of-ut-baker-schools-forum-on-nuclear-energys-future/))",
-   "recommended_for": "NSF ECCS EPCL (NSF 26-514) (co-PI for P2, economics and regulation; senior personnel for P1); Sloan E&E unsolicited LOI (co-lead for SL1, rate design and cost incidence); ORAU Powe FY2027 (letter of support for PW1, policy framing); ISSE 2027 Seed Grants (optional advisor for IS2, cost of reliability limits)",
+   "recommended_for": "NSF ECCS EPCL (NSF 26-514) (co-PI for P2, economics and regulation; senior personnel for P1); Sloan E&E unsolicited LOI (co-lead for SL1, rate design and cost incidence); ORAU Powe FY2027 (letter of support for PW1, policy framing); ISSE 2027 Seed Grants (optional advisor for IS2, cost of reliability limits); ISOC Foundation Research 2027 (senior personnel, cost incidence of environmental burdens)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": false,
@@ -2595,7 +2732,7 @@
    "affiliation": "Geography and Sustainability, University of Tennessee, Knoxville",
    "expertise": "Energy transition and rural development; Appalachia; data centers and TVA build-out",
    "evidence": "Co-PI on the $1M Emory Sloan grant ([UT News](https://news.utk.edu/2026/03/09/schwartzman-part-of-team-awarded-1-million-sloan-foundation-grant/); [Emory News](https://news.emory.edu/stories/2026/01/esc_sloan_grant_funds_15-01-2026/story.html))",
-   "recommended_for": "Sloan E&E unsolicited LOI (advisory board or coordination partner for SL1/SL3; not co-PI)",
+   "recommended_for": "Sloan E&E unsolicited LOI (advisory board or coordination partner for SL1/SL3; not co-PI); ISOC Foundation Research 2027 (co-PI, host-community and rural-development lead; bridge to the Emory Sloan team)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": false,
@@ -2639,7 +2776,7 @@
    "affiliation": "Institute for a Secure and Sustainable Environment, University of Tennessee, Knoxville",
    "expertise": "Energy burden; energy and environmental justice; community co-design",
    "evidence": "[UT ISSE news](https://research.utk.edu/iee/news/new-research-project-to-assist-disadvantaged-communities-confronting-environmental-health-challenges/)",
-   "recommended_for": "Sloan E&E unsolicited LOI (co-investigator, SL4 survey or SL1 energy-burden aim)",
+   "recommended_for": "Sloan E&E unsolicited LOI (co-investigator, SL4 survey or SL1 energy-burden aim); ISOC Foundation Research 2027 (senior personnel, community co-design and survey outcome measures)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": false,
@@ -2760,7 +2897,7 @@
    "affiliation": "Civil and Environmental Engineering, Virginia Tech",
    "expertise": "Water footprint of data centers; national water-use synthesis",
    "evidence": "PI of the [2019 Powell water-use group](https://www.usgs.gov/centers/john-wesley-powell-center-for-analysis-and-synthesis/science/reanalyzing-and-predicting-us); co-author of [Siddik et al. 2021](https://eta-publications.lbl.gov/publications/environmental-footprint-data-centers)",
-   "recommended_for": "USGS Powell Center working groups FY2028 (due 2027-01-31) (co-PI for PC1)",
+   "recommended_for": "USGS Powell Center working groups FY2028 (due 2027-01-31) (co-PI for PC1); ISOC Foundation Research 2027 (advisor, data center water footprint)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": false,
@@ -2837,7 +2974,7 @@
    "affiliation": "University of California, Riverside",
    "expertise": "Data center water demand on public water systems",
    "evidence": "Co-author of [arXiv 2603.02705](https://arxiv.org/abs/2603.02705)",
-   "recommended_for": "USGS Powell Center working groups FY2028 (due 2027-01-31) (alternate; data center peak water demand for PC1)",
+   "recommended_for": "USGS Powell Center working groups FY2028 (due 2027-01-31) (alternate; data center peak water demand for PC1); ISOC Foundation Research 2027 (advisor, data center water demand on public water systems)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": false,
@@ -2859,7 +2996,7 @@
    "affiliation": "Federal public power utility",
    "expertise": "Wholesale rates and the 2026 data center rate; large-load requests; demand response; river-cooled generation fleet",
    "evidence": "[TVA Board release, 2026-08-20](https://s205.q4cdn.com/318912997/files/doc_news/2026/Aug/20/20260820-TVA-Board-Press-Release_FINAL.pdf); [WUNC](https://www.wunc.org/2026-08-25/tva-welcomes-data-centers-but-at-a-price)",
-   "recommended_for": "NSF ECCS EPCL (NSF 26-514) (stakeholder letter; data, subject to CEII); Sloan E&E unsolicited LOI (data source; observer on the advisory board, non-advocacy); ISSE 2027 Seed Grants (data partner for IS1, river temperature, flow and curtailment records; system context for IS2); ARPA-E FASTER (DE-FOA-0003642) (advisor and data partner for FA2; fundable team member under NOFO VI.D.2)",
+   "recommended_for": "NSF ECCS EPCL (NSF 26-514) (stakeholder letter; data, subject to CEII); Sloan E&E unsolicited LOI (data source; observer on the advisory board, non-advocacy); ISSE 2027 Seed Grants (data partner for IS1, river temperature, flow and curtailment records; system context for IS2); ARPA-E FASTER (DE-FOA-0003642) (advisor and data partner for FA2; fundable team member under NOFO VI.D.2); ISOC Foundation Research 2027 (data source and stakeholder, large-load requests and river-cooled fleet)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": true,
@@ -3013,7 +3150,7 @@
    "affiliation": "Nonpartisan state think tank",
    "expertise": "Data center growth, rates and policy in Tennessee",
    "evidence": "[Powering the Boom Part I](https://www.thinktennessee.org/wp-content/uploads/2026/07/poweringtheboom-part1_report_thinktn_july2026.pdf); [Part II](https://www.thinktennessee.org/wp-content/uploads/2026/08/poweringtheboom-part2-policybrief_august2026.pdf)",
-   "recommended_for": "Sloan E&E unsolicited LOI (dissemination partner; advisory board)",
+   "recommended_for": "Sloan E&E unsolicited LOI (dissemination partner; advisory board); ISOC Foundation Research 2027 (dissemination partner)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": true,
@@ -3057,7 +3194,7 @@
    "affiliation": "Association of local governments",
    "expertise": "Tracker of local data center actions",
    "evidence": "[Route Fifty](https://www.route-fifty.com/artificial-intelligence/2026/08/many-localities-have-tried-data-center-moratoriums-tracker-finds/415696/) (search summary)",
-   "recommended_for": "Sloan E&E unsolicited LOI (seed data for SL3; data-use terms not checked)",
+   "recommended_for": "Sloan E&E unsolicited LOI (seed data for SL3; data-use terms not checked); ISOC Foundation Research 2027 (seed data on local noise and siting ordinances)",
    "added": "2026-11-22",
    "status": "Recommended",
    "organization": true,
@@ -3310,7 +3447,7 @@
    "affiliation": "ISSE center, University of Tennessee, Knoxville; Tennessee's Water Resources Research Institute",
    "expertise": "TDEC Research Priorities grant (data center water and energy use; AI in water-resources management); USGS 104(b) and 104(g) match",
    "evidence": "[ISSE 2025-2026 report](https://isse.utk.edu/wp-content/uploads/sites/5/2026/11/ISSE-2025-2026-Annual-Report-compressed-2.pdf)",
-   "recommended_for": "ISSE 2027 Seed Grants (route to TDEC Research Priorities and 104(b); intake and utility data for IS1 and IS3)",
+   "recommended_for": "ISSE 2027 Seed Grants (route to TDEC Research Priorities and 104(b); intake and utility data for IS1 and IS3); ISOC Foundation Research 2027 (route to TDEC and state water data)",
    "added": "2026-11-25",
    "status": "Recommended",
    "organization": true,
@@ -3502,6 +3639,314 @@
    "status": "Recommended",
    "organization": true,
    "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Ramakrishnan Durairajan",
+   "affiliation": "Computer Science, University of Oregon",
+   "expertise": "Internet measurement; climate and multi-hazard risk to Internet infrastructure; submarine cable criticality",
+   "evidence": "ISOC Foundation research grant to the University of Oregon Foundation ([project page](https://www.isocfoundation.org/project/how-to-address-climate-change-risks-by-enhancing-internet-infrastructure-resiliency/); PI inferred from the ShakeNet output, [PAM 2021](https://ix.cs.uoregon.edu/~ram/papers/PAM-2021.pdf)); NSF NeTS [2550684](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2550684); CAREER [2145813](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2145813)",
+   "recommended_for": "ISOC Foundation Research 2027 (co-PI, Internet-infrastructure measurement and hazard exposure)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Tamara Kneese",
+   "affiliation": "UVA Environmental Institute (Practitioner Fellow from September 2026); formerly Data & Society and Partnership on AI",
+   "expertise": "Participatory assessment of AI and data center environmental and social impacts; host communities",
+   "evidence": "PI of NSF ReDDDoT [2427700](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2427700); [UVA EI news](https://environment.virginia.edu/news/new-practitioner-fellow-build-playbook-data-center-impacts); Data & Society co-holds the ISOC participatory grant ([project page](https://www.isocfoundation.org/project/greening-through-collective-action-assessing-the-internets-environmental-impacts-with-participatory-methods/); personal link inferred)",
+   "recommended_for": "ISOC Foundation Research 2027 (co-PI or senior personnel, community engagement and participatory methods)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Kristin Phillips",
+   "affiliation": "Anthropology, Emory University (Associate Professor)",
+   "expertise": "Social context of energy and infrastructure; energy burden; data centers in the U.S. South",
+   "evidence": "Lead investigator, $1M Sloan data center grant ([Emory News](https://news.emory.edu/stories/2026/01/1-million-sloan-grant-funds-deep-look-data-center-boom-us-south)); NSF [2218064](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2218064)",
+   "recommended_for": "ISOC Foundation Research 2027 (co-PI or senior personnel, ethnography of host communities; Sloan coordination)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Jola Ajibade",
+   "affiliation": "Environmental Sciences, Emory University (Associate Professor)",
+   "expertise": "Environmental justice; energy transitions",
+   "evidence": "Co-investigator, Sloan data center grant ([Emory News](https://news.emory.edu/stories/2026/01/1-million-sloan-grant-funds-deep-look-data-center-boom-us-south))",
+   "recommended_for": "ISOC Foundation Research 2027 (senior personnel or advisor, environmental-justice framing)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Kasey Fowler-Finn",
+   "affiliation": "Saint Louis University (Biology)",
+   "expertise": "Low-frequency sound and vibrational soundscapes; public testimony on data center noise",
+   "evidence": "[St. Louis Public Radio](https://www.stlpr.org/health-science-environment/2026-09-24/st-louis-scientist-data-center-noise-pollution); NSF MCA [2423087](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2423087)",
+   "recommended_for": "ISOC Foundation Research 2027 (senior personnel or consultant, noise measurement design)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Chunrong Jia",
+   "affiliation": "Environmental Health, University of Memphis (Professor)",
+   "expertise": "Air pollution exposure; community environmental health; xAI Memphis case",
+   "evidence": "Lead author, xAI air-quality study ([The Conversation](https://theconversation.com/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood-265152))",
+   "recommended_for": "ISOC Foundation Research 2027 (co-PI or senior personnel, Memphis environmental-health lead)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Jesse R. Andrews",
+   "affiliation": "CECREH, Texas Tech University (Postdoctoral Research Associate)",
+   "expertise": "Flood risk; housing resilience; rural digital divide; disaster broadband risk",
+   "evidence": "HABRI index for NC and TN tracts ([Benton Institute](https://www.benton.org/blog/which-communities-go-dark-storm))",
+   "recommended_for": "ISOC Foundation Research 2027 (senior personnel or consultant, climate and connectivity aim)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Angela K. Hollman",
+   "affiliation": "University of Nebraska at Kearney (title not verified)",
+   "expertise": "Rural broadband measurement",
+   "evidence": "HABRI co-developer ([Benton Institute](https://www.benton.org/blog/which-communities-go-dark-storm))",
+   "recommended_for": "ISOC Foundation Research 2027 (senior personnel or consultant, rural broadband)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Ahmed Saeed",
+   "affiliation": "School of Computer Science, Georgia Institute of Technology (Assistant Professor)",
+   "expertise": "Datacenter load and resource management; LEO satellite networks; community outreach on data centers",
+   "evidence": "NSF CAREER [2542973](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2542973); NeTS [2345827](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2345827); [GT BBISS news](https://hg.gatech.edu/node/688502)",
+   "recommended_for": "ISOC Foundation Research 2027 (co-PI or senior personnel, data center systems; alternative to Durairajan)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Tony Harding",
+   "affiliation": "Carter School of Public Policy, Georgia Institute of Technology (Assistant Professor)",
+   "expertise": "Environmental and energy economics; data center effects on housing markets, electricity prices, water stress",
+   "evidence": "[GT BBISS news](https://hg.gatech.edu/node/688502)",
+   "recommended_for": "ISOC Foundation Research 2027 (senior personnel, land-market and price effects)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "David A. Padgett",
+   "affiliation": "Geographic Information Sciences Laboratory, Tennessee State University (HBCU) (title from search snippets)",
+   "expertise": "Community-based environmental-justice GIS; HBCU Climate and EJ Screening Tool",
+   "evidence": "[Esri blog](https://www.esri.com/about/newsroom/blog/professor-maps-environmental-justice) (search snippet; page blocked)",
+   "recommended_for": "ISOC Foundation Research 2027 (co-PI or senior personnel, HBCU EJ-GIS partner; verify profile)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Daniel Larson",
+   "affiliation": "CAESER, University of Memphis (Director, per search snippet)",
+   "expertise": "Memphis Sand aquifer hydrogeology; contamination risk from data center water demand",
+   "evidence": "[Tennessee Lookout](https://tennesseelookout.com/2024/07/23/due-diligence-questions-surround-musks-xai-plans/) (search snippet; page not opened)",
+   "recommended_for": "ISOC Foundation Research 2027 (senior personnel or advisor, groundwater aim; verify)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Jess Reia",
+   "affiliation": "School of Data Science and Batten School, University of Virginia (Assistant Professor)",
+   "expertise": "Data justice; environmental and digital rights",
+   "evidence": "Co-PI NSF [2427700](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2427700); [UVA SDS news](https://datascience.virginia.edu/news/nsf-funds-project-examine-social-environmental-impacts-ai)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; senior personnel, participatory methods)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Mar Hicks",
+   "affiliation": "School of Data Science, University of Virginia (Associate Professor)",
+   "expertise": "History of computing; social and environmental impacts of AI",
+   "evidence": "Co-PI NSF [2427700](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2427700) (listed as Marie E Hicks); [UVA SDS news](https://datascience.virginia.edu/news/nsf-funds-project-examine-social-environmental-impacts-ai)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; advisor)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Lauren Bridges",
+   "affiliation": "Media Studies, University of Virginia",
+   "expertise": "Data center expansion, climate resilience, water and community well-being",
+   "evidence": "[UVA EI news](https://environment.virginia.edu/news/new-practitioner-fellow-build-playbook-data-center-impacts) (award name not shown)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; advisor)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Nicole Starosielski",
+   "affiliation": "Not verified in this scan",
+   "expertise": "Environmental footprint of subsea cables and Internet infrastructure; data center moratoria",
+   "evidence": "ISOC grantee, Sustainable Subsea Networks ([project page](https://www.isocfoundation.org/project/sustainable-subsea-networks-2/))",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; advisor, past ISOC grantee)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Alberto Dainotti",
+   "affiliation": "Internet Intelligence Lab (IODA), Georgia Institute of Technology",
+   "expertise": "Internet outage detection; Southeast hurricane outages",
+   "evidence": "[IODA Helene report](https://ioda.inetintel.cc.gatech.edu/reports/hurricane-helene-internet-connectivity/); NSF [1228994](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1228994)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; data partner or senior personnel, outage data)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Samantha Bradshaw",
+   "affiliation": "School of International Service, American University (Assistant Professor)",
+   "expertise": "Racial disparities in data center siting",
+   "evidence": "[WLRN / The Conversation](https://www.wlrn.org/development/2026-12-08/data-center-burdens-disproportionately-fall-on-communities-of-color)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; advisor, siting disparities)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Dhanaraj Thakur",
+   "affiliation": "Fair Technology Initiative, George Washington University (Director)",
+   "expertise": "Racial disparities in data center siting; technology equity",
+   "evidence": "[WLRN / The Conversation](https://www.wlrn.org/development/2026-12-08/data-center-burdens-disproportionately-fall-on-communities-of-color)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; advisor)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Abu Mohammed Naser Titu",
+   "affiliation": "Epidemiology, Biostatistics, and Environmental Health, University of Memphis (Assistant Professor)",
+   "expertise": "Environmental epidemiology; xAI Memphis air quality",
+   "evidence": "Co-author, xAI air-quality study ([The Conversation](https://theconversation.com/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood-265152))",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; senior personnel, health outcome measures)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Braxton Boren",
+   "affiliation": "Audio technology, American University (search snippet)",
+   "expertise": "Audio and acoustics; data center noise measurement",
+   "evidence": "[WUSA9](https://wusa9.com/article/news/verify/verify-whats-all-the-data-center-noise-about/65-0a695ecf-9eac-44bc-93f8-9fd7f4bbfd88) (search snippet; not opened)",
+   "recommended_for": "ISOC Foundation Research 2027 (alternate; noise advisor; verify)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": false,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Memphis Community Against Pollution (organization)",
+   "affiliation": "Community organization, Memphis, Tennessee",
+   "expertise": "Community advocacy on xAI turbine pollution and permits",
+   "evidence": "[Democracy Now, 2026-04-22](https://www.democracynow.org/2026/4/22/memphis_xai_data_center_pollution_keshaun)",
+   "recommended_for": "ISOC Foundation Research 2027 (community partner; letter of support and co-design; independence terms needed)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Data & Society Research Institute (organization)",
+   "affiliation": "Nonprofit research institute (ISOC grant with TechSoup Global)",
+   "expertise": "Participatory assessment of AI and Internet environmental impacts; data center host communities",
+   "evidence": "[ISOC project page](https://www.isocfoundation.org/project/greening-through-collective-action-assessing-the-internets-environmental-impacts-with-participatory-methods/); NSF [2427700](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2427700); [impact story](https://datasociety.net/impact-stories/the-hidden-costs-of-ai-who-pays-when-a-data-center-moves-in/)",
+   "recommended_for": "ISOC Foundation Research 2027 (methods partner; past ISOC grantee)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "UVA Environmental Institute (organization)",
+   "affiliation": "University of Virginia",
+   "expertise": "Data center community-engagement playbook",
+   "evidence": "[UVA EI news](https://environment.virginia.edu/news/new-practitioner-fellow-build-playbook-data-center-impacts)",
+   "recommended_for": "ISOC Foundation Research 2027 (partner, playbook exchange)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "IODA, Internet Intelligence Lab (organization)",
+   "affiliation": "Georgia Institute of Technology",
+   "expertise": "Internet outage detection signals (BGP, active probing)",
+   "evidence": "[IODA Helene report](https://ioda.inetintel.cc.gatech.edu/reports/hurricane-helene-internet-connectivity/)",
+   "recommended_for": "ISOC Foundation Research 2027 (data partner, climate and connectivity aim)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "CAESER (organization)",
+   "affiliation": "University of Memphis",
+   "expertise": "Memphis Sand aquifer research",
+   "evidence": "[Tennessee Lookout](https://tennesseelookout.com/2024/07/23/due-diligence-questions-surround-musks-xai-plans/) (search snippet)",
+   "recommended_for": "ISOC Foundation Research 2027 (groundwater data partner; verify)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Memphis Light, Gas and Water (organization)",
+   "affiliation": "Municipal utility, Memphis",
+   "expertise": "Water and power supply to xAI; aquifer withdrawals",
+   "evidence": "[Daily Memphian](https://dailymemphian.com/article/61705/xai-elon-musk-memphis-wastewater-sand-aquifer-spacex) (search snippet)",
+   "recommended_for": "ISOC Foundation Research 2027 (utility stakeholder; letter and water-use data)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
+  },
+  {
+   "name": "Tennessee State University GIS Laboratory / HBCU Environmental Justice Technical Collaborative (organization)",
+   "affiliation": "Tennessee State University (HBCU)",
+   "expertise": "Environmental-justice GIS and screening tools",
+   "evidence": "[Esri blog](https://www.esri.com/about/newsroom/blog/professor-maps-environmental-justice) (search snippet)",
+   "recommended_for": "ISOC Foundation Research 2027 (HBCU partner; verify)",
+   "added": "2026-12-16",
+   "status": "Recommended",
+   "organization": true,
+   "group": "Recommended in funding scans"
   }
  ],
  "docs": [
@@ -3555,6 +4000,13 @@
    "markdown": "# Funding Calls — Scan 2026-12-13\n\nNew funding calls found in this scan with strong relevance to Hao Lab, per the\n\"Funding Call Scan Rule\" in [CLAUDE.md](../CLAUDE.md). Each call appears in only\none scan file; see [seen-calls.md](seen-calls.md) for the full index.\nDirections come from the lab summaries in [talent-pool](../talent-pool/README.md).\n\n> Last scanned: 2026-12-13\n\n**Verification note (2026-12-13):** all three search tracks were run:\n(1) federal programs (Grants.gov API: all 1,343 posted and forecasted\nrecords, every posting since 2026-12-01, all 324 non-HHS records checked for\nupdates since 2026-12-08, and 42 keyword searches including adjacent\nvocabulary; the consolidated DOE eXCHANGE list including \"Not Published\"\nrecords and teaming lists; DOE Office of Science Open FOAs, BER and ASCR\npages; NSF announcement and news feeds and the FIRE page; NOAA CPO, WPO and\ndrought.gov; NASA ROSES pages; NIFA, NRCS and Forest Service pages; NIH\nGuide; DARPA and SERDP pages; the USGS G27AS00172 announcement);\n(2) sub-award and seed programs of funded centers and networks (every\nwatch-list item, SE CASC, NCEAS, LTER, CSDMS, NAWI, Sun Grant, Southern\nSARE, NSF Engines, AI Institutes, NOAA RISA/CAP teams, Natural Hazards\nCenter, Eastern Fire Network, NIMBioS, UT-ORII Science Alliance, Tennessee\nSpace Grant, Irrigation Innovation Consortium); and (3) societies,\nfoundations, industry and state programs (Schmidt Sciences, Lloyd's of\nLondon Foundation, Microsoft Research, Internet Society Foundation, Google,\nCisco, National Geographic Society, Sloan, Allen Family Philanthropies,\nAPN, IAI, TNECD, commodity boards, SURA, SEC). Official pages were opened\nwith curl. Pages that could not be verified: waterrf.org, esipfed.org,\nASHRAE and AGU (bot checks or 403), ARPA-E eXCHANGE from one track (TLS\nerror), bridgesengine.org (TLS certificate), NAS Gulf Research Program\n(access denied), EPRI (script-rendered, attachments 404), NRCS CIG page\n(403), NSF funding search (bot check), NSPIRES (script-rendered), NIH Guide\npages for RFA-ES-28-002/003 (404, not published), the UTK\nlimited-submissions page (redirects to an intranet page).\n\n## New Calls\n\nNo new calls qualified in this scan (strong Hao Lab relevance, eligible,\nnext deadline on or after 2026-12-27 or rolling, and verified on an official\npage). No ideas or collaborator recommendations were generated, because the\nFunding Idea Rule and the Collaborator Rule apply only to new calls.\n\n| Next Deadline | Sponsor | Program | Award Size | Hao Lab Fit (score) | Suggested Team | Link | Added |\n|---|---|---|---|---|---|---|---|\n\n### Watch list (re-checked today; report when posted)\n\n- **SE CASC 2027 Consortium Call for Project Ideas (new):** not posted yet.\n  The 2026 call (opened 2026-01-15, due 2026-02-27) had an \"Extreme or\n  Compounding Events\" track (for example heat waves with drought) with\n  awards up to $120K, plus a Pipeline track. UTK is a consortium\n  institution, but lead PIs had to be current SE CASC Research Affiliates.\n  Action for the PI: apply to become a Research Affiliate before the 2027\n  call opens; re-check https://secasc.ncsu.edu/ in January 2027.\n- **ARPA-E OPEN 2027:** still only the teaming list TPL-0000082 (posted\n  2026-12-01); interest areas include \"Resilience, reliability, and security\n  of energy infrastructure\" and \"Advanced electric grid technology\". No NOFO.\n- **ARPA-E STRONG-DS (DE-FOA-0003643):** still \"Not Published\" in eXCHANGE.\n- **DOE Genesis Mission FY27 Phase I:** not posted (SC Open FOAs list only\n  DE-FOA-0003612, DE-FOA-0003673 and DE-FOA-0003665). No repeat of the BER\n  Southeast ESS call or the severe-weather centers DCL.\n- **DOE eXCHANGE \"Not Published\" records:** ACT for American Industry\n  DE-FOA-0003685, SPRINT for American Industry DE-FOA-0003661, IMMPACT\n  DE-FOA-0003658; re-check when published.\n- **NIH/NIEHS RFA-ES-28-002 (U54) and RFA-ES-28-003 (U2C):** still forecasts\n  (estimated due 2027-01-29); NIH Guide pages not published; health-led.\n- **NSF FIRE (PD 25-345Y):** no due date or window. **NSF IUCRC:** new\n  solicitation not posted.\n- **NOAA NIDIS FY2027, NOAA WPO FY2027, USDA AFRI FY2027, NRCS CIG FY2027,\n  NASA ROSES-27 (\"no later than January 2027\"):** not posted.\n- **NCEAS Morpho** (\"coming February 2027\"), **LTER SPARC 2027**, **NAWI\n  Regional Water Solutions** (RFI NAWI-5-2026 only), **Southeastern Sun\n  Grant FY2027**, **Southern SARE R&E 2027**, **BRIDGES and Carolinas Grid\n  Modernization Engines**: not posted.\n- **Microsoft Research Fellowship 2027, Internet Society Foundation 2027\n  (expected about April 2027), Lloyd's of London Foundation 2027:** not\n  posted. **Water Research Foundation:** still unverifiable (bot check).\n- **TNECD Federal Innovation Grant Matching Fund (new):** currently closed\n  (\"available funds are fully subscribed\"); when open it matches Tennessee\n  university requests over $1M to DOE, EDA or NSF in nuclear energy and\n  advanced computing. Re-check if a large DOE or NSF proposal on data\n  centers with small modular reactors goes forward.\n\n### Considered but not listed\n\n- **USGS WRRA Section 104(g) National Competitive Grants, PFAS**\n  (G27AS00172, posted 2026-12-11, due 2027-02-03; up to $309,000): PFAS\n  only and submitted through state Water Resources Research Institutes;\n  score 1.\n- **HUD PDR-2700-DC-029S Advancing Gold Standard Science** (forecast,\n  estimated due 2027-05-15): housing and community-development policy;\n  score 1.\n- **Schmidt Sciences CarbonSAT call** (Tropical Carbon Observatory; optional\n  notice of intent 2026-12-21, responses due 2027-01-31): satellite mission\n  concepts; score 2 (already judged).\n- **NSF GCR 24-527** (Grants.gov record updated 2026-12-09, close date\n  2027-02-08): annual date roll, no new round; already judged.\n- **DOE AFFO Multi-Topic DE-FOA-0003649** (not published): fuels; score 1.\n- **DHS FEMA Flood Mitigation Assistance FY2026**\n  (DHS-26-MT-029-000-98): states and localities only.\n- **Center programs with no open call:** UT-ORII StART (no longer active),\n  PACT (page 404), NIMBioS (not accepting requests), Tennessee Space Grant\n  (students only), Eastern Fire Network (convening network; useful partner\n  network for wildfire and grid work), Carolinas CISA and SCIPP, NSF AI\n  Institutes (AgAID, AI-LEAF, AIIRA, AI-SDM), LEAP STC, CSDMS, Natural\n  Hazards Center Weather Ready Research, Brown CHAIRS-C (health-led),\n  Irrigation Innovation Consortium (not funding new proposals), Southern\n  Rural Development Center, Global Water Security Center, Alabama Water\n  Institute, TVA.\n- **Off-topic or no open call:** CRESCENT seed grants (earthquakes), NCEMS\n  (molecular sciences), Google Academic Research Awards (quantum only),\n  Cisco Research (quantum and semiconductors), National Geographic Society\n  (no open opportunities), Sloan (no open calls), Coefficient Giving (AI\n  safety RFPs), Allen Family Philanthropies (2026 round awarded\n  2026-12-02), APN (2026 call closed; Asia-Pacific), IAI (no open call),\n  ASHRAE (no data-center RFP found), EPRI (no 2027 award call found), SEC\n  travel grants (closed), DARPA (RFIs, SBIR and YFA only), SERDP/ESTCP,\n  EPA OASES 26-09 to 26-13, DOT programs, DOE CARLA (state PUC lead).\n- **Single-institution or region-restricted programs:** Penn State IEE,\n  K-State SEI, Princeton ACEE, Stanford Bits & Watts, Vanderbilt VSEC,\n  Tennessee Tech, UVA Wise, Utah 1U4U, Oracle (closed 2026-11-01), Maryland\n  and New Mexico Healthy Soils; Horizon Europe CL5-2027 (US not funded).\n"
   },
   {
+   "file": "funding/2026-12-16.md",
+   "kind": "scan",
+   "title": "Funding Calls — Scan 2026-12-16",
+   "date": "2026-12-16",
+   "markdown": "# Funding Calls — Scan 2026-12-16\n\nNew funding calls found in this scan with strong relevance to Hao Lab, per the\n\"Funding Call Scan Rule\" in [CLAUDE.md](../CLAUDE.md). Each call appears in only\none scan file; see [seen-calls.md](seen-calls.md) for the full index.\nDirections come from the lab summaries in [talent-pool](../talent-pool/README.md).\n\n> Last scanned: 2026-12-16\n\n**Verification note (2026-12-16):** all three search tracks were run.\n- **Federal programs:**\n  - Grants.gov API: every posting of the last 7 and 42 days, all 543 forecasts, and about 90 keyword and program-name searches, including adjacent vocabulary.\n  - fetchOpportunity for DE-FOA-0003612 and its Amendment 000004 PDF.\n  - The full DOE eXCHANGE list, compared with the 2026-12-13 dump, including \"Not Published\" records and teaming lists.\n  - DOE Office of Science: Open FOAs, lab announcements, BER and Early Career pages.\n  - NSF: announcement RSS, GEO and ENG updates, ERC and FIRE pages.\n  - NASA: ROSES-25 blog and ROSES-27 notice.\n  - NOAA: CPO and drought.gov pages.\n  - USDA: NIFA AFRI pages.\n- **Sub-award and seed programs of funded centers and networks:**\n  - Every watch-list row in scope.\n  - Programs: SE CASC, NCEAS (Morpho, Luna), LTER, CLaSH, NAWI (InfoReady records), CSDMS, the Natural Hazards Center, NW CASC, Cedar Creek LTER, Wilkes Center.\n  - NSF centers and networks: the 2026 STC class and the Energy-Water Security consortia.\n  - UT programs: UT-ORII programs, ISSE, AI TechX, UT System Grand Challenges, Tennessee Space Grant.\n- **Societies, foundations, industry and state programs:**\n  - Internet Society Foundation, Schmidt Sciences (opportunities, VICC, VIEW), FFAR, Sloan (Fellowships, Exploratory Grantmaking in Technology), Microsoft Research Fellowship, Greenacres Foundation, Lloyd's of London Foundation, Casualty Actuarial Society, EPRI, Natural Hazards Center, TNECD.\n  - Commodity boards, utility-university programs, insurance funders and AI philanthropy.\n\nOfficial pages were opened with curl. Pages that could not be verified:\n- waterrf.org: Cloudflare 403.\n- esipfed.org and AmeriFlux: 403.\n- EPRI: 404/500.\n- Natural Hazards Center Mitigation Matters and Special Focus pages: 404 during a site move.\n- NSF listing pages: bot challenge.\n- NSPIRES: script-rendered.\n- The UTK InfoReady internal-competition listing: not checked; please check it by hand.\n\n## New Calls\n\n| Next Deadline | Sponsor | Program | Award Size | Hao Lab Fit (score) | Suggested Team | Link | Added |\n|---|---|---|---|---|---|---|---|\n| LOI 2027-02-25, 21:00 UTC (window opens 2027-02-02); full application by invitation, Q2 2027 (date not stated) | Internet Society Foundation | Research Grant Program 2027 (theme \"Sustainable Internet Infrastructure\") | Up to US$500,000 for institutions, up to 24 months; indirect costs capped at 25%; number of awards not stated | Theme asks about energy use and resource extraction of Internet infrastructure, who bears its environmental costs, and its impact on local markets and communities, which matches the data center local-footprint direction (2.1) and the climate-extremes work (2.2); Hao Lab can lead as the UT Knoxville primary applicant; 5 | Yuefeng Hao (PI, IN1; IN2 only as an optional second LOI) with Gabe Schwartzman (UT Knoxville co-PI, IN1) and subaward co-PIs for Internet measurement (Ahmed Saeed for IN1; Ramakrishnan Durairajan for IN2); Yifan Gao, Shi Jin (students) (+ recommended collaborators below) | [ISOC Foundation Research Grant Program](https://www.isocfoundation.org/grant-programme/research-grant-programme/) | 2026-12-16 |\n\n### Call Notes\n\n**Internet Society Foundation, Research Grant Program 2027 (Sustainable Internet Infrastructure)**\n\n- **Official source:** [program page](https://www.isocfoundation.org/grant-programme/research-grant-programme/), opened 2026-12-16. Its status reads \"Opening in 2027. Opens 2 February 2027, Closes 25 February 2027\". The program was on the [watch list](watch-list.md) and is reported here now that dates and terms are posted.\n- **Deadlines:**\n  - Letters of Interest (LOIs) are accepted **2027-02-02 to 2027-02-25, 21:00 UTC**. The page says the LOI form link \"will be provided at a later date\".\n  - In Q2 2027, selected applicants are invited to submit a full application in Fluxx; the date is not stated.\n  - Review follows in Q3 2027, and results in Q4 2027.\n  - The page asks applicants to register in Fluxx at least 24 hours before the deadline, but its FAQ says \"No account is required to submit an LOI\". Register early to be safe.\n- **Award:**\n  - Up to **US$500,000** for organizations and institutions (US$200,000 for independent researchers).\n  - Duration up to **24 months**.\n  - Overheads \"must be capped at 25%\" (FAQ).\n  - Number of awards: not stated.\n- **Eligibility:** U.S. public universities (UT Knoxville is eligible), 501(c)(3) or equivalent nonprofits whose mission aligns with the Foundation's, and independent researchers with a postgraduate degree and publications; private institutions are not listed. Each project has **one primary applicant** that serves as the fiduciary; co-PIs are allowed, and collaborators may be personnel, contractors or sub-awardees. An applicant may submit several proposals if they are different projects with no overlap. The page states no internal pre-selection or institutional limit.\n- **Format:**\n  - The LOI is a short form with questions on the organization, the problem, the proposed solution and the anticipated budget.\n  - The full application, if invited, gives more project detail in Fluxx.\n  - The Foundation does not comment on ideas during the open window.\n- **Review criteria:**\n  - Fits at least one theme.\n  - Is novel and addresses a gap in the field of Internet studies.\n  - Addresses a real-world problem and can inform decision making.\n  - Is collaborative.\n  - The team is well positioned in staff and partners.\n  - Has demonstrated support from local communities or established research partners.\n  - Builds clear, credible outcome measures into the research design.\n- **Priorities:**\n  - The \"Sustainable Internet Infrastructure\" theme seeks interdisciplinary research that generates \"evidence, methodologies, or tools for measuring and understanding the affordability, availability, and resilience of Internet infrastructure and its interaction with these socioeconomic and physical environments\". This includes \"the energy use and resource extraction associated with Internet infrastructure, assessing who bears these environmental costs, and understanding the impact on local markets and communities\", and \"the effects of climate change and extreme weather on connectivity, particularly for vulnerable communities\".\n  - The theme's special note asks: \"How is the expansion of technology infrastructures impacting communities and their local ecologies?\"\n  - The other themes are Inclusive Internet, Measuring Meaningful Connectivity, and A Trustworthy Internet.\n  - **Not supported:**\n    - governance of AI systems and chatbots;\n    - geopolitical Internet-governance issues;\n    - studies that measure the socio-economic impact of connectivity;\n    - periodic indices;\n    - applied research that does not improve on existing methodology.\n- **Fit:** score 5.\n  - The theme names energy and resource use, who bears environmental costs, and local market and community impacts. These match direction 2.1 in [hao-lab.md](../talent-pool/labs/hao-lab.md): the local footprint of AI data centers (water, noise, land markets) and siting.\n  - The extreme-weather and connectivity clause matches the hazard work in 2.2.\n  - Hao Lab can be the primary applicant through UT Knoxville.\n- **Cautions:**\n  1. **Frame data centers as Internet infrastructure.** The page never says \"data center\" or \"AI\". Frame the work as the physical infrastructure of the Internet, and keep clear of \"governance of AI systems\".\n  2. **Methods must be new.** \"Applied research that does not improve upon existing research methodology\" is excluded, so the proposal must offer a new measurement method or tool, not a Tennessee case study alone.\n  3. **Avoid a periodic index.** A recurring footprint index or scorecard is excluded; frame outputs as open datasets, methods and decision tools.\n  4. **Community support is scored.** Letters from host communities, local governments or utilities are needed by the full-application stage, and ideally named in the LOI.\n  5. **Separate the work from the funded ISSE seed project.** That project is \"The Local Footprint of AI Data Centers: Noise, Water, and Land-Market Tradeoffs in Tennessee\", listed in hao-lab.md. Describe it as preliminary work and state what ISOC funds beyond it.\n\n#### Past winners: ISOC Foundation Research 2027\n\nThe ISOC Foundation project map lists **80 Research Grant Program projects, 20 of them tagged \"Greening the Internet\"** ([project map](https://www.isocfoundation.org/about/project-map/?_project_grant_program=research)). Most greening awards went to NGOs, policy and social-science groups and industry bodies working on footprints, metrics, research strategy and participatory methods: the Environmental Law Institute's research strategy (US$210,003; [project](https://www.isocfoundation.org/project/creating-a-research-strategy-to-green-the-internet/)), Sustainable Subsea Networks (US$200,000 to Nicole Starosielski, then US$500,000 to the SubOptic Foundation; [first award](https://www.isocfoundation.org/project/sustainable-subsea-networks-2/), [follow-on](https://www.isocfoundation.org/project/sustainable-subsea-networks/)), the University of Amsterdam critical infrastructure lab (US$250,000; [project](https://www.isocfoundation.org/project/the-critical-infrastructure-lab/)), use-inspired greening research at the University of California (US$499,999; [project](https://www.isocfoundation.org/project/greening-the-internet-transforming-useful-research-into-used-outcomes/)), and TechSoup Global with Data & Society, whose participatory-methods project asks how to include \"the communities most likely to be impacted\" by the expansion of computing (US$200,000; [project](https://www.isocfoundation.org/project/greening-through-collective-action-assessing-the-internets-environmental-impacts-with-participatory-methods/)). That last award is the closest precedent to a data center host-community topic, but it states no physical or hydrological measurement. **Only three funded projects address climate or extreme-weather risk to connectivity**: the University of Oregon Foundation's multi-hazard resilience project (US$202,361, 2021-05 to 2025-07; outputs ShakeNet, the MAZE LEO-terrestrial simulator and a submarine-cable path method; [project](https://www.isocfoundation.org/project/how-to-address-climate-change-risks-by-enhancing-internet-infrastructure-resiliency/)), the Aotearoa New Zealand climate resilience coalition (US$199,842; [project](https://www.isocfoundation.org/project/internet-infrastructure-climate-resilience-coalition-action-research-in-aotearoa-new-zealand/)) and the Kyrgyzstan green-IoT disaster-risk project (US$249,690, a renewal of a US$200,000 award from 2021; [project](https://www.isocfoundation.org/project/scaling-up-open-and-green-iot-infrastructure-for-environmental-monitoring-and-disaster-risk-reduction-drr-in-landlocked-and-mountainous-countries/)). Recent U.S. university awards run **US$305,000-US$460,000 over 12-24 months**: Virginia Tech's Curlew mobile measurement platform (US$405,000, 24 months; [project](https://www.isocfoundation.org/project/curlew-an-open-measurement-platform-for-the-mobile-internet/)), the University of Washington's PATIO renewal (US$305,000, 12 months; [project](https://www.isocfoundation.org/project/patio-platform-and-testbed-for-improved-observability-of-african-networks-3/)) and Arizona State's Internet for all Native Americans (US$460,000; [project](https://www.isocfoundation.org/project/internet-for-all-native-americans/)). None of the ten 2026-round titles concerns environmental footprint or climate risk ([project map](https://www.isocfoundation.org/about/project-map/?_project_grant_program=research)). Winners share four traits: a clear Internet-infrastructure research question; an open, reusable method, tool or dataset (calculators, simulators, measurement platforms, footprint databases) rather than a report; named community, industry or government users who show support; and frequent renewals (PATIO, Subsea, Kyrgyzstan IoT). Engineering is under-represented in greening, and **no funded project covers the local community footprint of U.S. data centers, or hydro-climatic extremes (flash drought, heatwave, flash flood) acting on Internet infrastructure**. The 2027 theme text now names both: \"who bears these environmental costs ... the impact on local markets and communities\" and \"the effects of climate change and extreme weather on connectivity, particularly for vulnerable communities\" ([call page](https://www.isocfoundation.org/grant-programme/research-grant-programme/)). For Hao Lab this means a request of about US$350K-US$450K over 24 months (overheads capped at 25%), open methods and data, a networking co-PI for Internet-studies credibility, and named community and agency partners. Unknown: PI names for the Oregon and University of California awards (not stated on the ISOC pages), the methods of the 2026-round projects (no summaries yet), success rates, and selection reasons (the Foundation gives unsuccessful applicants no feedback, so the patterns above are inferred).\n\n#### Ideas: ISOC Foundation Research 2027\n\nTen short ideas; each is led by Hao Lab. Submit **one primary LOI, IN1**, with IN6 as its measurement backbone (Aim 1) and IN4, IN5 and IN9 as work packages. **IN2 is an optional second LOI**, only if an Internet-measurement co-PI commits before the window closes on 2027-02-25 and its scope is cut so that it does not overlap IN1 (the ISOC FAQ allows several proposals per applicant only if they are \"for different projects and have no overlap\"). IN3 contributes only burden and hazard layers, not a siting model. IN7, IN8 and IN10 are dropped.\n\n| # | Idea | Angle | Verdict |\n|---|---|---|---|\n| IN1 | Who bears the footprint of the Internet's new data centers? An open, multi-site method that measures the water, noise and land-market burdens of data centers on host communities in the Tennessee Valley and Southeast, conditioned on drought and heat, and links them to the host communities' own broadband access | Observation + econometrics + community engagement; county to regional; local governments, TDEC, residents | **Pursue** (primary LOI) |\n| IN2 | Compound hydro-climatic extremes and the Internet's physical chain: how flash drought, heatwaves and flash floods or landslides threaten data centers, interconnection points, fiber routes and cell sites in the Southeast, and which vulnerable communities lose service first and longest | Remote sensing + hazard modeling + network analysis; regional; emergency managers, broadband offices | **Pursue** (optional second LOI, after the revisions listed below) |\n| IN3 | Burden- and resilience-aware siting of Internet data centers: trade-off frontiers for planners from the students' robust siting models | Optimization / decision support; state | Revise: no siting model in an ISOC proposal (siting belongs to CMMI **C1**, CAREER **K1** and EPCL **P1**); IN1 and IN2 only publish the burden and hazard layers that planners can use |\n| IN4 | Drought-conditioned competition between data center cooling withdrawals and public water systems in Tennessee basins | Hydrology; basin; utilities, TDEC | Revise: water strand of IN1 only; standalone it overlaps the funded USGS 104b grant, 104(b) **I1** and [Han et al. 2026](https://arxiv.org/abs/2603.02705) |\n| IN5 | What local rules protect host communities? NLP extraction of noise, water, setback and community-benefit terms from local ordinances, moratoria and development agreements, linked to measured burdens | NLP / policy; national; local governments | Revise: small work package of IN1, limited to community-protection terms; overlaps Sloan **SL3**, CMMI **C3**, EPCL **P8** and the NLC tracker |\n| IN6 | Seeing the footprint from space: an open, imagery-based inventory of data center cooling type, backup generators and land conversion | Remote sensing + computer vision; national; researchers, regulators | Revise: Aim 1 of IN1; a separate LOI only if IN1 drops facility characterization |\n| IN7 | Heatwaves and network outages: heat thresholds for service loss from ERA5 or station data linked to IODA and FCC outage records | Statistical observation; national | Drop: heat-attributed outage records are sparse and proprietary; duplicates part of IN2 |\n| IN8 | Post-Helene recovery of connectivity in Appalachia from satellite flood and landslide maps, IODA and speed tests | Remote sensing + measurement; regional | Drop: [HABRI](https://www.benton.org/blog/which-communities-go-dark-storm) is already validated on Helene; keep Helene as an IN2 validation case |\n| IN9 | Community-science sensor network for low-frequency noise and stream temperature, co-designed with residents near Tennessee data centers | Participatory observation; site; residents | Revise: field component of IN1 with an acoustics partner (no acoustics expertise in the talent pool) |\n| IN10 | Burden-aware geo-distributed workload scheduling away from water-, heat- or health-stressed sites | Optimization / systems; national | Drop: already proposed by the Ren group ([arXiv 2412.06288](https://arxiv.org/abs/2412.06288); [arXiv 2603.02705](https://arxiv.org/abs/2603.02705)); tracked ideas **E4**, **P5**, **PW9** and **FA7** were dropped for the same reason; it serves operators more than communities |\n\n##### IN1. Who bears the footprint? Host-community water, noise, land-market and connectivity burdens of Internet data centers in the Tennessee Valley — Pursue\n\n**Call.** ISOC Foundation Research Grant Program 2027, theme \"Sustainable Internet Infrastructure\"; LOI 2027-02-02 to 2027-02-25. It answers the theme's request to examine \"the energy use and resource extraction associated with Internet infrastructure, assessing who bears these environmental costs, and understanding the impact on local markets and communities\" ([call page](https://www.isocfoundation.org/grant-programme/research-grant-programme/)).\n\n**Team.** PI Yuefeng Hao (water footprint, hydrology, flash drought and heatwave, remote sensing). Yifan Gao (geospatial analysis; NLP extraction of local ordinances and agreements). Shi Jin (computer vision for facility mapping; data pipelines; PhD student from Spring 2027). Missing and to be filled from the recommended collaborators below: an Internet-measurement co-PI, a land-market economist, an acoustics adviser and a community partner. Nobody has been contacted; nobody has agreed to anything.\n\n**Research question and approach.** As data centers, the cloud and interconnection facilities of the Internet, expand into small Southeastern communities, which households bear their water, noise and land-market costs, how do those burdens change under drought and heat, and do host communities share in the connectivity benefit? Over 24 months the project would study about 20-40 operating or announced sites in Tennessee and neighboring states in six steps: (1) facility characterization (cooling type, generators, land conversion) from public records and imagery, using the IN6 method; (2) water: link each facility to its public water system and basin, and use the PI's remote-sensing and ET methods to estimate the drought- and heat-conditioned share of peak withdrawals and the risk of local competition; (3) noise: a standard measurement protocol, including low-frequency bands, at a subset of sites, co-designed with residents (IN9); (4) land markets: an event study around announcement dates that tests whether the conflicting national results hold in the Southeast; (5) connectivity: FCC National Broadband Map and open speed-test data in host and comparison tracts; (6) a small NLP work package on the protections that local rules provide (IN5). Outputs are an open dataset, open measurement protocols and a decision brief for local governments and TDEC.\n\n**Closest existing work and the gap it leaves.** [Ngata et al. 2025 (arXiv 2506.03367)](https://arxiv.org/abs/2506.03367) is a mixed-methods study of Northern Virginia that itself calls local consequences such as water use, noise and economic burden \"largely underexplored\"; it has no hydro-climate conditioning and no Southeastern sites. [Han et al. 2026 (arXiv 2603.02705)](https://arxiv.org/abs/2603.02705) and [Li et al. 2023 (arXiv 2304.03271)](https://arxiv.org/abs/2304.03271) model water demand at national or global scale, with no site-level incidence on communities; [Han et al. (arXiv 2412.06288)](https://arxiv.org/abs/2412.06288) covers air-pollution health costs, a different burden. Housing results conflict: [George Mason University](https://schar.gmu.edu/news/2025-11/study-home-prices-are-higher-when-house-near-data-center) found higher prices near Northern Virginia data centers, while a Berkeley Energy Institute working paper reports declines near newly announced large facilities (figures seen only in [NPR](https://www.npr.org/2026/09/11/nx-s1-5964912/data-centers-growing-footprint-have-a-varying-effect-on-property-values) and [Newsweek](https://www.newsweek.com/ai-politics/ai-data-center-property-value-communities-at-risk-12580464) coverage; the PDF did not open). On noise, [EESI](https://www.eesi.org/articles/view/communities-are-raising-noise-pollution-concernsabout-data-centers) reports that complaints fail for lack of sound-level data; no peer-reviewed field measurement network was found. The ISOC [TechSoup/Data & Society](https://www.isocfoundation.org/project/greening-through-collective-action-assessing-the-internets-environmental-impacts-with-participatory-methods/) award is participatory, with no physical measurement stated. The only source found on host-community connectivity, the [connectivity-debt report](https://www.highspeedinternet.com/resources/connectivity-debt-report), is non-peer-reviewed, covers 25 sites and fiber only, and was seen only through a search summary. No NSF award on data center local water, noise or land-market impacts was found through the [NSF Award API](https://api.nsf.gov/services/v1/awards.json) (a weak negative, because its keyword matching is loose). **Gap, as far as these sources show:** a joint, measured and hydro-climatically conditioned picture of who bears the burden in the Southeast, linked to the host community's own connectivity.\n\n**Novelty.** The first integration, in the sources checked, of measured water, noise and land-market burdens with the connectivity status of host communities; water-stress attribution conditioned on flash-drought and heatwave states, which is new to Internet-infrastructure studies; and open protocols that other regions can reuse. This clears the exclusion of \"applied research that does not improve upon existing research methodology\".\n\n**Why us.** Facts from [hao-lab.md](../talent-pool/labs/hao-lab.md) only: the PI holds the UT ISSE grant \"The Local Footprint of AI Data Centers: Noise, Water, and Land-Market Tradeoffs in Tennessee\" (PI, 2026-08, 1 year, $60K) and the USGS 104b grant \"Decision Support for TDEC to Reduce Freshwater Withdrawals and Thermal Discharges from Data Centers and SMRs in Tennessee\" (PI, 2027-01, 1 year, $84K), whose title names TDEC as the decision user; the PI has a submitted paper on water use tied to data-center electricity demand; the PI's established expertise covers flash droughts, heatwaves, ET estimation and remote sensing (MODIS, multi-source), and the PI is Co-PI on the FFAR remote-sensing decision-support grant ($434K); Yifan Gao brings geospatial analysis and NLP extraction from policy documents; Shi Jin brings YOLO/EfficientNet inspection models, infrared + LiDAR registration and a 350K-paper ETL and retrieval platform; and the two ongoing PhD papers are on data center siting, one of them in the Tennessee Valley.\n\n**Fundability against the ISOC criteria.** Theme fit: direct, almost word for word. Novelty in Internet studies: medium-high, and higher if a networking co-PI and the connectivity strand are prominent. Real-world decisions: local zoning and ordinances, TDEC water decisions. Collaborative approach and team positioning: strong on water and geospatial work, weak on acoustics, economics and networking until partners are named. Community support: must be shown with letters; none exists in the talent pool yet. Outcome measures: sites characterized, open datasets and protocols released, protocols adopted elsewhere, decision briefs used. Exclusions: present the housing analysis as the incidence of environmental costs, not as a \"socio-economic impact of Internet connectivity\" study; present the connectivity strand as measured access, not as its economic impact; avoid index or ranking language; describe data centers as Internet infrastructure, with AI only as the driver of growth, so it is not read as \"governance of AI systems\".\n\n**Risks.** Duplicating the ISSE seed's deliverables (see \"Which call should host which idea\"); utilities may not disclose facility water data; housing-price identification with a small Southeastern sample; noise measurement depends on an outside partner; reviewers may read data centers as an energy topic rather than an Internet one; and the Memphis site is contested (the University of Memphis air-quality study and a UT Knoxville satellite analysis reached different conclusions), so the proposal must treat both as evidence to test.\n\n**Verdict: Pursue** as the primary LOI, at about US$400K-US$450K over 24 months, including subawards for networking, acoustics or economics and a community partner. Put \"Internet infrastructure\" or \"cloud and interconnection facilities\" in the title, and state in one sentence what the ISOC project adds to the ISSE seed and the 104b grant.\n\n##### IN2. Compound hydro-climatic extremes and the Internet's physical chain in the Southeast U.S. — Pursue (optional second LOI, after revisions)\n\n**Call.** ISOC Foundation Research Grant Program 2027, \"Sustainable Internet Infrastructure\"; it answers \"the effects of climate change and extreme weather on connectivity, particularly for vulnerable communities already facing Internet access inequities\" and the special note on \"the impact of climate change on Internet infrastructure and people\" ([call page](https://www.isocfoundation.org/grant-programme/research-grant-programme/)).\n\n**Team.** PI Yuefeng Hao (flash drought, heatwave and flash flood science; remote sensing; E3SM regionally refined configuration and CIVE v1.0 compound indicators). Yifan Gao (scenario analysis and robust optimization for ranking adaptation options). Shi Jin (computer vision and multi-sensor fusion to map exposed assets). The ORNL collaborators listed in hao-lab.md could advise on E3SM projections. Missing: an Internet-measurement co-PI (routing and outage data) and an emergency-management or broadband-office partner. Nobody has been contacted; nobody has agreed to anything.\n\n**Research question and approach.** How do flash droughts, heatwaves and flash floods, alone and in sequence, threaten the chain from interconnection points and data centers to fiber routes and cell sites in the Southeast, and which communities already facing access inequities lose service first and longest? Steps: (1) an open asset layer of interconnection and colocation sites, public data center locations, fiber routes where public, and cell sites, linked to their power and road dependencies; (2) physically based hazard footprints from the lab's remote-sensing flash-drought and flash-flood methods, heatwave metrics and climate projections; (3) compound and interdependent failure chains, limited to two or three (for example heat → power and network equipment stress; flash flood or landslide → road-following fiber and cell-site loss); (4) validation on past events, with Helene 2024 as one case, against public outage and routing records ([IODA Helene report](https://ioda.inetintel.cc.gatech.edu/reports/hurricane-helene-internet-connectivity/); [FCC status report](https://docs.fcc.gov/public/attachments/DOC-406055A1.pdf)); (5) adaptation options for state broadband offices and emergency managers ranked under uncertainty. The deliverable is an open model, data and method, not a periodic composite score.\n\n**Closest existing work and the gap it leaves.** \"Lights Out\" (ANRW 2018; [NSF PAR record](https://par.nsf.gov/biblio/10096148)) covers sea level rise only and excludes storms. \"Five Alarms\" (IMC 2020; [paper PDF](https://pages.cs.wisc.edu/~pb/wildfires_final.pdf)) covers wildfire and cellular infrastructure only. The ISOC-funded [Oregon project](https://www.isocfoundation.org/project/how-to-address-climate-change-risks-by-enhancing-internet-infrastructure-resiliency/) covers earthquakes and multi-hazard risk in the Pacific Northwest, with LEO backup. [HABRI](https://www.benton.org/blog/which-communities-go-dark-storm) (Benton Institute, 2026) already scores every census tract in Tennessee and North Carolina, but it is a quarterly-refreshed composite index built on FEMA hazard exposure, covers the last mile only, and is validated on one hurricane. Industry screens such as [XDI 2025](https://www.preventionweb.net/news/global-data-centres-face-rising-climate-risks-xdi-report-warns-landmark-analysis-nearly-9000) and [S&P Global](https://www.spglobal.com/sustainable1/en/insights/special-editorial/beneath-the-surface-water-stress-in-data-centers) are proprietary and, per coverage, do not model power, water and network interdependencies. No NSF award on hydro-climatic risk to Internet infrastructure was found through the NSF Award API (weak negative). **Gap, as far as these sources show:** open, physically based modeling of dynamic and compound hydro-climatic hazards across the chain from interconnection and data centers to the last mile, with interdependencies.\n\n**Novelty.** Brings flash-drought and heatwave science into Internet-infrastructure resilience, and replaces static exposure with event-based, forecast-oriented hazard footprints.\n\n**Why us.** From [hao-lab.md](../talent-pool/labs/hao-lab.md): Direction 2.2 expertise in flash droughts, heatwaves and flash floods; Co-PI on the FFAR grant \"Multi-source remote sensing framework and decision-support tool for flash droughts and floods\" ($434K, 2024-04, 3 years); PI on the DOE/ORNL ecosystem-vulnerability grant ($230K, 5 years); the E3SM regionally refined configuration and CIVE v1.0 work with ORNL; wildfire-power grid interaction work and fire risk in the humid Southeast; Yifan Gao's robust optimization and scenario analysis; Shi Jin's multi-sensor fusion (infrared + LiDAR) and computer vision.\n\n**Fundability against the ISOC criteria.** Theme fit: direct match to the climate and extreme-weather sentence. Vulnerable communities: Appalachian and rural Tennessee tracts. Decisions: emergency staging and hardening criteria for broadband offices. Novelty: strong on hazard science, but Internet-studies depth must come from a networking co-PI, because the talent pool has no networking or outage-measurement record. Exclusions: the index exclusion applies if IN2 is framed like HABRI. Outcome measures: validation skill on past events, open releases, number of agencies using the outputs.\n\n**Risks.** HABRI's authors work on the same state and could be competitors or partners; fiber-route and IXP data are partly proprietary; no networking record in the talent pool; scope can sprawl; and it competes with IN1 for the same students and with several pending hazard proposals (see \"Which call should host which idea\").\n\n**Verdict: Pursue, as an optional second LOI, only with these revisions:** (1) add an Internet-measurement co-PI (Ramakrishnan Durairajan, or IODA as data partner); (2) cite HABRI and position IN2 as the physically based, compound-hazard and interconnection layer that HABRI lacks, using HABRI as an input; (3) drop any composite score; (4) focus on two or three hazard chains; (5) if IN1 is also submitted, remove the drought-heat cooling-water chain at data centers from IN2 (that belongs to IN1) and do not use IN6's facility inventory. If no networking co-PI commits by mid-February 2027, do not submit IN2 this round.\n\n##### IN6. An open, imagery-based inventory of data center cooling, backup generation and land conversion — Revise\n\n**Call.** ISOC Foundation Research Grant Program 2027, \"Sustainable Internet Infrastructure\": \"evidence, methodologies, or tools for measuring and understanding\" Internet infrastructure ([call page](https://www.isocfoundation.org/grant-programme/research-grant-programme/)).\n\n**Team.** Shi Jin (computer-vision lead: YOLO/EfficientNet inspection models, SLAM-based infrared + LiDAR registration). Yuefeng Hao (multi-source remote sensing; interpretation for water footprint). Yifan Gao (geospatial analysis; link to siting work). Missing: an imagery provider or licensing plan, and ground-truth partners.\n\n**Research question and approach.** Can cooling technology (evaporative towers versus dry coolers), on-site generation and land conversion be detected reliably from open and commercial imagery, and do those detections improve estimates of local water and noise burden where operators do not disclose them? Build labeled sets from permitted and known sites, train detection and segmentation models, add construction and land-cover time series (with thermal signatures where resolution allows), validate against permits and disclosures, and release labels, models and an inventory with uncertainty under a responsible-release policy.\n\n**Closest existing work and the gap it leaves.** The site inventories behind industry screens ([XDI](https://www.preventionweb.net/news/global-data-centres-face-rising-climate-risks-xdi-report-warns-landmark-analysis-nearly-9000), about 9,000 sites; [S&P Global](https://www.spglobal.com/sustainable1/en/insights/special-editorial/beneath-the-surface-water-stress-in-data-centers), 9,055 sites) are proprietary or lack cooling type. Water estimates ([Li et al. 2023](https://arxiv.org/abs/2304.03271); [Han et al. 2026](https://arxiv.org/abs/2603.02705)) depend on assumed water-use intensity. The ISOC-funded [UvA critical infrastructure lab](https://www.isocfoundation.org/project/the-critical-infrastructure-lab/) surveyed hardware on site rather than from imagery. No open imagery-based cooling-type inventory was found in the sources checked; that check was not exhaustive (Google Scholar was not queried directly).\n\n**Novelty.** An open measurement method for the physical footprint of Internet infrastructure that does not depend on operator disclosure.\n\n**Why us.** From [hao-lab.md](../talent-pool/labs/hao-lab.md): Shi Jin's inspection and digital-twin computer-vision experience and server hardware test engineering; the PI's multi-source remote-sensing work and data center water and energy footprint expertise; Yifan Gao's geospatial analysis.\n\n**Fundability against the ISOC criteria.** Good on novelty and open data. Weak on community support and real-world decisions unless it is tied to users such as TDEC and local planners; alone it reads as a pure remote-sensing project. The lab's own tracker has twice treated this idea as a data layer rather than a proposal (104g **U3** in [summaries/2026-10.md](summaries/2026-10.md); FASTER **FA8** in [2026-12-04.md](2026-12-04.md)).\n\n**Risks.** Imagery cost, licensing and resolution (not checked); label scarcity; security sensitivity of mapping critical infrastructure; Shi Jin only starts in Spring 2027.\n\n**Verdict: Revise.** Make IN6 Aim 1 of IN1, not a separate LOI. A separate LOI is defensible only if IN1 then drops facility characterization entirely, to meet the FAQ's \"no overlap\" rule.\n\n#### Recommended collaborators: ISOC Foundation Research 2027\n\nEleven of the 14 people in the main table are new to the registry (79%), so the more-than-half-new requirement is met; counting the alternates, 21 of 26 people (81%) are new, and with organizations 28 of 37 entries. The ranking follows the Collaborator Rule weights: High for people who already won an award in this program or a similar one, or who fill a gap the call names (Internet measurement, noise, community support, climate and connectivity); Medium-high for a different discipline, institution type or region. IN1 and IN2 get different networking partners (Ahmed Saeed for IN1, Ramakrishnan Durairajan for IN2) so the two LOIs share no co-PI work. Under one primary applicant, collaborators can be personnel, contractors or sub-awardees. Nobody has been contacted, and nobody has agreed to anything. No candidate's gender was considered. Entries marked \"(verify)\" rest on search snippets only. Details are in [ideas/2026-12-16/isoc-research-collaborators.md](ideas/2026-12-16/isoc-research-collaborators.md).\n\n| Rank | Name, affiliation | Suggested role | Expertise | Evidence | Why recommended (weight) | New or registry |\n|---|---|---|---|---|---|---|\n| 1 | Ramakrishnan Durairajan, Computer Science, University of Oregon | Co-PI (subaward), IN2: Internet-infrastructure measurement and hazard exposure of fiber, cable landings and interconnection | Internet measurement; climate and multi-hazard risk to Internet infrastructure; submarine cable criticality | ISOC grant to the University of Oregon Foundation ([project](https://www.isocfoundation.org/project/how-to-address-climate-change-risks-by-enhancing-internet-infrastructure-resiliency/); PI inferred from its ShakeNet output, [PAM 2021](https://ix.cs.uoregon.edu/~ram/papers/PAM-2021.pdf)); NSF NeTS [2550684](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2550684); CAREER [2145813](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2145813) | High: award in this same program on this same theme, fills the networking gap; Medium-high: different discipline and region | New |\n| 2 | Gabe Schwartzman, Geography and Sustainability, UT Knoxville | Co-PI (same institution), IN1: host-community and rural-development lead; bridge to the Emory Sloan team | Energy transition and rural development; Appalachia; data centers and the TVA build-out | Co-PI on the $1M Emory Sloan data center grant ([UT News](https://news.utk.edu/2026/03/09/schwartzman-part-of-team-awarded-1-million-sloan-foundation-grant/); [Emory News](https://news.emory.edu/stories/2026/01/1-million-sloan-grant-funds-deep-look-data-center-boom-us-south)) | High: similar foundation award on the same topic in Tennessee | Registry |\n| 3 | Tamara Kneese, UVA Environmental Institute (Practitioner Fellow from September 2026; formerly Data & Society) | Co-PI or senior personnel, IN1: community engagement and participatory methods | Participatory assessment of AI and data center impacts; host communities | PI of NSF ReDDDoT [2427700](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2427700); [UVA EI news](https://environment.virginia.edu/news/new-practitioner-fellow-build-playbook-data-center-impacts); Data & Society co-holds the ISOC participatory grant ([project](https://www.isocfoundation.org/project/greening-through-collective-action-assessing-the-internets-environmental-impacts-with-participatory-methods/); personal link inferred) | High: similar NSF award and tie to an ISOC award on this theme; fills the community gap; Medium-high: social science, practitioner | New |\n| 4 | Kristin Phillips, Anthropology, Emory University | Senior personnel, IN1: ethnography of host communities; coordination with the Sloan project | Social context of energy and infrastructure; energy burden | Lead investigator, $1M Sloan grant on data centers in Georgia, Virginia and Tennessee ([Emory News](https://news.emory.edu/stories/2026/01/1-million-sloan-grant-funds-deep-look-data-center-boom-us-south)); NSF [2218064](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2218064) | High: similar foundation award with Tennessee in scope; Medium-high: anthropology | New |\n| 5 | Kasey Fowler-Finn, Biology, Saint Louis University | Senior personnel or consultant, IN1/IN9: low-frequency noise measurement design | Low-frequency sound and vibrational soundscapes (research on insect acoustic communication) | [St. Louis Public Radio](https://www.stlpr.org/health-science-environment/2026-09-24/st-louis-scientist-data-center-noise-pollution) on data center hum; NSF MCA [2423087](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2423087) | High: fills the noise gap; Medium-high: biology, private university in Missouri. Public statements were advocacy at a hearing, so frame the role as measurement design | New |\n| 6 | Jesse R. Andrews, CECREH, Texas Tech University (Postdoctoral Research Associate) | Senior personnel or consultant, IN2: broadband outage risk in rural Tennessee | Flood risk; housing resilience; rural digital divide | Built HABRI with Angela K. Hollman; covers every Tennessee and North Carolina tract, validated on Helene ([Benton Institute](https://www.benton.org/blog/which-communities-go-dark-storm)) | High: fills the climate-and-connectivity gap with Tennessee coverage; Medium-high: early career, different discipline. Use HABRI as an input, not a deliverable | New |\n| 7 | Chunrong Jia, Environmental Health, University of Memphis | Co-PI (subaward) or senior personnel, IN1: environmental-health and community monitoring for the Memphis case | Air-pollution exposure; community environmental health | Lead author of the xAI air-quality study ([The Conversation](https://theconversation.com/air-quality-analysis-reveals-minimal-changes-after-xai-data-center-opens-in-pollution-burdened-memphis-neighborhood-265152)) | High: fills the Tennessee host-community and health gap; Medium-high: public urban university in West Tennessee | New |\n| 8 | Daniel Larson, CAESER, University of Memphis (verify) | Adviser, IN1: groundwater strand (Memphis Sand aquifer) | Memphis aquifer hydrogeology; contamination risk | Quoted on xAI water demand and the aquifer ([Tennessee Lookout](https://tennesseelookout.com/2024/07/23/due-diligence-questions-surround-musks-xai-plans/); search snippet, page empty) | High if confirmed: fills the \"resource extraction\" water gap | New |\n| 9 | Ahmed Saeed, School of Computer Science, Georgia Institute of Technology | Co-PI or senior personnel, IN1: data center systems and networking; connectivity strand | Datacenter load and resource management; LEO networks; community outreach on data centers | NSF CAREER [2542973](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2542973); NeTS [2345827](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2345827); [GT BBISS news](https://hg.gatech.edu/node/688502) | Medium-high: computer systems, different region; Medium: methods complement Yifan Gao's scheduling interest; gives IN1 its own networking partner | New |\n| 10 | Tony Harding, Carter School of Public Policy, Georgia Institute of Technology | Senior personnel, IN1: land-market event study | Environmental and energy economics; data center effects on housing, electricity prices, water stress | [GT BBISS news](https://hg.gatech.edu/node/688502) | Medium-high: economics; Medium: complements the ISSE land-market work | New |\n| 11 | Alberto Dainotti, Internet Intelligence Lab (IODA), Georgia Institute of Technology | Data partner or senior personnel, IN2: outage detection for validation | Internet outage detection; Southeast hurricane outages | [IODA Helene report](https://ioda.inetintel.cc.gatech.edu/reports/hurricane-helene-internet-connectivity/); NSF [1228994](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1228994) | Medium-high: different discipline; Medium: Southeast outage data. Fallback networking partner if Durairajan is unavailable | New |\n| 12 | David A. Padgett, Geographic Information Sciences Laboratory, Tennessee State University (HBCU) (verify) | Co-PI or senior personnel, IN1: environmental-justice GIS and Middle Tennessee community partnerships | Community-based environmental-justice GIS | [Esri blog](https://www.esri.com/about/newsroom/blog/professor-maps-environmental-justice) (search snippet; page blocked) | Medium-high: HBCU in Tennessee with community-engaged work | New |\n| 13 | Chien-Fei Chen, ISSE, UT Knoxville | Senior personnel, IN1: community co-design and survey outcome measures | Energy burden; energy and environmental justice | [UT ISSE news](https://research.utk.edu/iee/news/new-research-project-to-assist-disadvantaged-communities-confronting-environmental-health-challenges/) | Medium-high: different discipline | Registry |\n| 14 | Charles B. Sims, Baker School and Economics, UT Knoxville | Senior personnel, IN1: cost incidence (\"who bears the environmental costs\") | Environmental, natural-resource and energy economics | [Baker School profile](https://baker.utk.edu/charles-b-sims/) | Medium-high: economics | Registry |\n\nAlternates (all new unless marked): Jola Ajibade, Emory (Sloan co-investigator; environmental justice; High); Angela K. Hollman, University of Nebraska at Kearney (HABRI co-developer, rural broadband; title not verified; Medium-high); Jess Reia and Mar Hicks, University of Virginia (co-PIs on NSF [2427700](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2427700); High); Lauren Bridges, University of Virginia (data center water and community well-being; Medium); Nicole Starosielski (past ISOC grantee, [Sustainable Subsea Networks](https://www.isocfoundation.org/project/sustainable-subsea-networks-2/); affiliation not verified; High); Samantha Bradshaw, American University, and Dhanaraj Thakur, George Washington University (national siting-disparity analysis, [WLRN / The Conversation](https://www.wlrn.org/development/2026-12-08/data-center-burdens-disproportionately-fall-on-communities-of-color); Medium-high); Abu Mohammed Naser Titu, University of Memphis (co-author of the xAI air-quality study; High); Braxton Boren, American University (noise adviser; verify); Shaolei Ren, UC Riverside, and Landon Marston, Virginia Tech (data center water advisers; Medium; registry).\n\nOrganizations: new are **Memphis Community Against Pollution** (community partner for letters and co-design; [Democracy Now](https://www.democracynow.org/2026/4/22/memphis_xai_data_center_pollution_keshaun); High; it is in active litigation and advocacy against xAI, so partnership terms must protect research independence), **Data & Society Research Institute** (past ISOC grantee; methods exchange; High), **UVA Environmental Institute** (community-engagement playbook; Medium), **IODA, Georgia Tech** (outage data for IN2; High), **CAESER, University of Memphis** (aquifer data; verify), **Memphis Light, Gas and Water** (utility stakeholder; verify; no relationship known) and the **Tennessee State University GIS Laboratory / HBCU Environmental Justice Technical Collaborative** (verify). From the registry: **Tennessee Valley Authority** (large-load and river-cooled fleet data), **TNWRRC** (route to TDEC and state water data), **ThinkTennessee** (dissemination) and the **National League of Cities Data Center Local Action Tracker** (seed ordinance data for IN5). Not found: a verified Tennessee local-government or regional planning partner (the City of Knoxville and the Memphis and Shelby County departments remain to be checked), a tribal or rural broadband group, and an industry partner.\n\n## Ideas Overview\n\nResearch notes for this call are in [ideas/2026-12-16/](ideas/2026-12-16/) ([isoc-research-ideas.md](ideas/2026-12-16/isoc-research-ideas.md) and [isoc-research-collaborators.md](ideas/2026-12-16/isoc-research-collaborators.md)). \"Why us\" claims use only facts in [talent-pool/labs/hao-lab.md](../talent-pool/labs/hao-lab.md); partner names come from [talent-pool/collaborators.md](../talent-pool/collaborators.md). The ISOC idea IDs IN1-IN10 below are distinct from the ISSE seed ideas IS1-IS12 in [2026-11-25.md](2026-11-25.md), cited here as \"ISSE seed IS1\" and \"ISSE seed IS2\".\n\n### Summary of verdicts\n\n| Call | Idea | Verdict | One-line why us |\n|---|---|---|---|\n| ISOC Foundation Research 2027 | IN1. Who bears the footprint? Host-community water, noise, land-market and connectivity burdens of Internet data centers in the Tennessee Valley | Pursue (primary LOI; IN6 as Aim 1, IN4, IN5, IN9 as work packages) | PI holds the ISSE local-footprint grant and the USGS 104b TDEC data center grant; submitted data center water paper; flash-drought, heatwave and remote-sensing expertise; Gao's NLP and Jin's computer vision |\n| ISOC Foundation Research 2027 | IN2. Compound hydro-climatic extremes and the Internet's physical chain in the Southeast | Pursue (optional second LOI, only with a networking co-PI and the scope cuts listed) | FFAR flash-drought and flood remote-sensing tool (Co-PI); DOE/ORNL grant, E3SM regionally refined configuration and CIVE v1.0; wildfire-power grid work |\n| ISOC Foundation Research 2027 | IN6. Open imagery-based inventory of data center cooling, generators and land conversion | Revise (Aim 1 of IN1) | Shi Jin's inspection computer vision and infrared + LiDAR fusion; PI's multi-source remote sensing |\n| ISOC Foundation Research 2027 | IN3, IN4, IN5, IN9 | Revise (IN4, IN5, IN9 as IN1 work packages; IN3 as burden and hazard layers only) | Students' siting papers; 104b TDEC grant; Gao's NLP |\n| ISOC Foundation Research 2027 | IN7, IN8, IN10 | Drop | — |\n\n### Which call should host which idea\n\n- **ISOC hosts IN1 as the primary LOI.** IN2 is a second LOI only if it passes the no-overlap test below; otherwise IN2 waits for a later ISOC round (the program renews often) or another sponsor.\n- **IN1 versus IN2 (ISOC FAQ: several proposals only if they are \"for different projects and have no overlap\").** IN1 owns the burdens data centers impose on communities: water, noise, land markets, host-community connectivity, the IN6 facility inventory, and every drought- and heat-conditioned analysis of data center cooling water. IN2 owns the hazards climate imposes on the Internet's chain: interconnection points, fiber routes, cell sites and last-mile service loss, with heat → power and equipment stress and flash flood or landslide → fiber and road chains. IN2 uses only public data center locations and must not use IN6's detections. The two LOIs name different networking partners (Saeed for IN1, Durairajan or IODA for IN2), different community partners and separate student tasks, and each states in one sentence why it differs from the other.\n- **IN1 versus the funded UT ISSE seed \"The Local Footprint of AI Data Centers: Noise, Water, and Land-Market Tradeoffs in Tennessee\"** (PI, 2026-08, 1 year, $60K; [hao-lab.md](../talent-pool/labs/hao-lab.md)). Same three burdens and same state, so the ISOC proposal cites the seed as preliminary work and funds only what the seed does not: a multi-state Southeastern sample with open protocols, the connectivity strand, drought and heat conditioning of burdens, imagery-based facility characterization (IN6), and community co-design with open-data release. The seed ends about 2027-08, before an ISOC award would start (results Q4 2027). Do not re-budget any seed analysis. The PI must confirm the seed's aims, sites and deliverables first, because hao-lab.md lists only its title, sponsor, role, start, duration and amount.\n- **IN1 and IN4 versus the funded USGS 104b grant \"Decision Support for TDEC to Reduce Freshwater Withdrawals and Thermal Discharges from Data Centers and SMRs in Tennessee\"** (PI, 2027-01, 1 year, $84K). Facility withdrawal and thermal-discharge decision support, and anything on SMRs, stay in the 104b grant; IN1's water strand covers only community incidence (who competes for water during drought and heat) and cites the 104b work as an asset and a user link. IN4 is not a separate proposal.\n- **IN1 versus tracked footprint ideas.** CAREER **K4** (a Tennessee Valley AI footprint observatory) was dropped as a duplicate of the ISSE grant ([summaries/2026-10.md](summaries/2026-10.md)); IN1 avoids the same fate only through the multi-state, connectivity and open-protocol additions above. Powell **PC1** ([summaries/2026-11.md](summaries/2026-11.md); due 2027-01-31) owns the national data center water-use layer; IN1 stays site-level and community-level. 104(b) **I1** ([summaries/2026-11.md](summaries/2026-11.md); due 2026-12-30) owns flash-drought triggers for Tennessee public water intakes; IN1 must not repeat that analysis. Sloan **SL4** (a resident choice survey calibrated to ISSE footprints) and **SL1** (tariff incidence) stay in the Sloan LOI ([summaries/2026-11.md](summaries/2026-11.md)); IN1 contains no survey of acceptance and no tariff analysis.\n- **IN1 versus the external, funded Emory/UT Knoxville Sloan project** (registry; Schwartzman co-PI). That project maps sites against demographic data and studies the social context; IN1 measures physical burdens, land-market effects and connectivity. If Schwartzman or Phillips join IN1, state the division of work and never claim the Sloan project's data or agreement.\n- **IN5 versus the tracked NLP ideas.** Sloan **SL3** (an NLP panel of local data center rules across the TVA states) and CMMI **C3** ([summaries/2026-10.md](summaries/2026-10.md)) and EPCL **P8**/**P2** ([summaries/2026-11.md](summaries/2026-11.md)) own the extraction of tariffs, moratoria, queue rules and interconnection terms. IN5 extracts only community-protection terms (noise limits, setbacks, water conditions, community-benefit clauses) and links them to measured burdens. If SL3 is pending at the same time, IN5 shrinks to linking existing ordinance data (the NLC tracker) to IN1's measurements, with no new rule panel.\n- **IN3 versus siting ideas.** CMMI **C1** and CAREER **K1** ([summaries/2026-10.md](summaries/2026-10.md)) and EPCL **P1** ([summaries/2026-11.md](summaries/2026-11.md)) own data center siting; FASTER **FA9** was dropped for the same reason ([2026-12-04.md](2026-12-04.md)). No siting optimization appears in an ISOC proposal; IN1 and IN2 only publish burden and hazard layers that those projects may cite.\n- **IN6 versus tracked imagery ideas.** 104g **U3** (computer-vision cooling-type detection, a data layer of U1; [summaries/2026-10.md](summaries/2026-10.md)), Powe **PW7** (dropped; [summaries/2026-11.md](summaries/2026-11.md)) and FASTER **FA8** (dropped as a standalone data layer; [2026-12-04.md](2026-12-04.md)) cover the same method. If a 104g proposal with U3 was submitted and is still pending, IN6 inside IN1 must be presented as a distinct extension (community-burden attribution and multi-state release) and both must be disclosed as related.\n- **IN2 versus tracked hazard ideas.** FASTER **FA2** ([2026-12-04.md](2026-12-04.md); due 2027-02-02) is generative stress testing of energy infrastructure; IN2 uses observed and projected hazard footprints for Internet assets and must not reuse FA2's generator or aims text. NOAA **N1** ([summaries/2026-10.md](summaries/2026-10.md); full application 2027-02-09) owns interpretable thresholds for heat-driven cascades in the Tennessee Valley energy-water system; IN2 claims no threshold science for that system. CLaSH **CL4** ([summaries/2026-11.md](summaries/2026-11.md); due 2027-01-15) keeps landslide exposure of power lines, substations and data center sites as CL1's broader impacts; IN2 covers fiber, cell sites and road-following routes. ISSE seed IS1 ([2026-11-25.md](2026-11-25.md); compound flash drought-heatwave event catalog for Tennessee Valley energy-water systems) can supply an event catalog as an input if funded; ISSE seed IS2 (transmission reliability of AI large loads, Kai Sun as PI) stays out of IN2, which contains no transmission study.\n- **IN10 stays dropped** against EWRE **E4** ([summaries/2026-10.md](summaries/2026-10.md)), EPCL **P5** and Powe **PW9** ([summaries/2026-11.md](summaries/2026-11.md)) and FASTER **FA7** ([2026-12-04.md](2026-12-04.md)), all dropped as pre-empted.\n- **Disclosure.** List the ISSE seed, the 104b, FFAR and DOE/ORNL grants and every pending proposal that touches the same theme (FA2, N1, PC1, SL1 or SL3, C1, K1, P1) wherever the application asks for related support. 2026-12-07.md and 2026-12-10.md reported no new calls and no ideas, so they add no overlap.\n\n### Open items and limits\n\n- **PI to confirm before the LOI:** the ISSE seed's aims, sites and deliverables; whether the ISSE seed ideas of [2026-11-25.md](2026-11-25.md), the 104g U1/U3 proposal and the Sloan LOI (SL1 or SL3) were submitted and are pending (none appears in the pending list in hao-lab.md); and whether two LOIs from one lab are wise (the call does not say how many LOIs it invites or how it treats two from one applicant).\n- **Partners and letters:** nobody has been contacted and nobody has agreed to anything. The talent pool documents no community, local-government or TDEC letter; the 104b grant's title names TDEC, but no TDEC commitment to an ISOC project exists. A networking co-PI is needed for both ideas (IN2 should not go forward without one).\n- **Call mechanics:** the LOI form and questions are \"provided at a later date\"; check the [call page](https://www.isocfoundation.org/grant-programme/research-grant-programme/) in late January 2027. The [watch list](watch-list.md) records from the 2026 round that private institutions were not eligible as applicants and that Fluxx registration was needed at least 24 hours before the deadline; reconfirm both for 2027, and ask whether private universities (Emory, Saint Louis University, American University) may be sub-awardees. Overheads are capped at 25%, and results must be openly published at no cost.\n- **Search-snippet-only or unopened claims to check before use:** the Berkeley Energy Institute housing figures (PDF did not open), the NBER paper w35194, the connectivity-debt report (68% versus 88% fiber reach), the UT Knoxville satellite NO2 analysis of the Memphis site (authors not verified), the Ngata et al. COMPASS venue, the health-cost distribution in Han et al. (search summary), the First Street exposure figure, the full \"Five Alarms\" subtitle, and Durairajan's PI role on the ISOC Oregon grant and Kneese's role on the ISOC Data & Society grant (both inferred, not stated on the ISOC pages).\n- **Collaborator entries to verify:** Daniel Larson and CAESER, David A. Padgett and the TSU laboratory, Memphis Light, Gas and Water, and Braxton Boren (search snippets; pages blocked or not opened); Angela K. Hollman's title; Nicole Starosielski's affiliation; Kasey Fowler-Finn's title (from radio coverage).\n- **Limits of the gap checks:** Google Scholar (blocks curl) and USAspending (POST queries not run) were not queried; ACM e-Energy and HotCarbon proceedings were not searched page by page; NSF Award API matching is loose, so \"no NSF award found\" is a weak negative. IN6 imagery cost and licensing were not checked. Gap claims mean \"not found in the sources checked\", not \"proven absent\".\n\n### Watch list changes\n\nThe [watch list](watch-list.md) was re-checked on 2026-12-16: all 23 rows were checked on their official pages, except WRF, which is still blocked.\n\n- **Opened:**\n  - **Internet Society Foundation Research Grant Program 2027.** LOI dates are posted, and the call is reported above.\n- **Dropped:**\n  - **DOE Genesis Mission, FY27 second Phase I competition.** Amendment 000004 to DE-FOA-0003612 (issued 2026-12-16, Grants.gov record updated 08:25 EST) extends the RFA to 2027-09-30 only for FY27 Phase II applications from FY26 Phase I awardees with a \"Go\". It says \"No other Phase I or Phase II applications will be considered under this RFA in FY27\". The earlier plan to \"amend the RFA or to issue an alternative funding opportunity\" for a second Phase I competition is gone. If DOE issues a separate Genesis NOFO, report it as a new call.\n- **Updated:**\n  - **LTER SPARC 2027:** expected opening set to 2027-02 (inferred from the 2025-03-30 and 2026-02-27 RFPs).\n  - **NAWI Regional Water Systems:** the RFI text is now verified (closed 2026-09-12; regional water and power co-benefits); no RFP posted.\n  - **UT Knoxville ISSE 2028:** the page is now verified; it lists FY27 winners.\n  - **Microsoft Research Fellowship 2027:** terms verified on the official pages ($47,000 gift; faculty name a PhD student). There is no 2027 call yet, although the 2026 call opened 2025-11-04.\n  - **USDA AFRI FY2027:** the page loads again; no FY2027 NOFO yet.\n- **Added:** none.\n  - The Schmidt Sciences VIEW follow-on (score 4) was considered. VIEW-2 EOIs closed 2026-05-22, and no next round is announced, so a round within 12 months is not plausible.\n  - The NCEAS Luna Initiative second call was considered. No call is announced, and its eligibility and terms are not stated.\n- **Expected openings in the next 60 days:**\n  - NASA ROSES-27 (2027-01, stated);\n  - SE CASC 2027 call (2027-01, inferred; become a Research Affiliate first);\n  - NCEAS Morpho 2027 (2027-02, stated);\n  - FFAR New Innovator 2027 (2027-02, inferred; one nominee per UTK);\n  - LTER SPARC 2027 (2027-02, inferred).\n- **Still open from earlier scans:** the CLaSH Small Grant 2026-27 round (due 2027-01-15) was re-confirmed on its official page today.\n\n### Considered but not listed\n\n- **DOE Genesis Mission DE-FOA-0003612, Amendment 000004:** closes new Phase I and Phase II applications (see above). Score 5 topic, but not open to new applicants.\n- **ARPA-E Teaming Partner List TPL-0000084, \"Active Substations\"** (created 2026-12-15): a possible NOFO on hardware and operations at 69 kV and above for subtransmission and data center substations. No NOFO, dates or amounts. Score 3 (hardware-led; siting work would be a minor add-on).\n- **Not funded, off-topic or score 1:**\n  - ARPA-E SOLIDD DE-FOA-0003669 and SBIR/STTR DE-FOA-0003670 (due 2027-01-19; solid-fuel oxidation).\n  - DOE Nuclear Reactor Safety Training and Workforce Development DE-FOA-0003656 (due 2027-03-31; workforce).\n  - DOE DRIVE NOI DE-FOA-0003667 (transportation).\n  - AFOSR INQS FA955027S003 (qubits).\n  - New Grants.gov postings: NOAA NERRS land acquisition, EPA Chesapeake Bay SAV, FTA AIM, NHTSA DDACTS, FWS Sea Duck JV, NPS 21CSC.\n- **NSF ERC (next solicitation anticipated \"in 2026\", not posted):** score 3; a center an assistant professor cannot lead.\n- **NSF Energy-Water Security consortia** (over $31M to 6 Colorado River Basin consortia, announced 2026-12-11): awards from a closed BAA; no second round signalled. Useful partners and past-winner examples (Utah State CREWS covers produced water for data center cooling).\n- **Schmidt Sciences:**\n  - CarbonSAT AO (Step 1 due 2027-01-31): score 2, already judged.\n  - VIEW-2: EOI closed 2026-05-22.\n- **Foundations:**\n  - Greenacres Foundation 2027 research grants (LOIs 2027-01-04 to 2027-02-01): regenerative agriculture and Midwest ecology, no indirect costs; score 2.\n  - Lloyd's of London Foundation Research Grant: the 2026 window closed 2026-09-04; financial-risk angle required; score 3.\n  - Sloan Exploratory Grantmaking in Technology: metascience and lab automation; score 2.\n- **No round to verify:**\n  - EPRI University Global Research Award: no 2026 or 2027 round found; attachments returned HTTP 500.\n  - Casualty Actuarial Society: the climate RFP closed 2026-05-22.\n  - FFAR: no open opportunities.\n- **Center programs with no open call:**\n  - Wilkes Climate Innovation Prize 2027: closed 2026-11-20; score 2.\n  - NCEAS Luna Initiative: first cohort chosen; no second call.\n  - Natural Hazards Center: Weather Ready has no open calls; Mitigation Matters could not be verified.\n  - UT-ORII StART: no longer active.\n  - UT-ORII Joint Faculty Program: an appointment mechanism.\n  - AI TechX: no new round.\n  - UT System Grand Challenges: off-topic.\n  - CAMM MRSEC seed: materials.\n  - Tennessee Space Grant: no faculty call.\n  - Cedar Creek LTER working groups: closed.\n  - The 2026 NSF STC class: no seed programs.\n- **Not open to U.S. institutions:** Horizon Europe (Apply AI energy pilot; HORIZON-CL5-2027-01-D1-07; HORIZON-MISS-2027-01-CLIMA-02) and UKRI AI energy calls.\n- **Internal programs of other universities:** not open to UT Knoxville faculty. Examples include Penn State IEE, Utah 1U4U, Virginia Tech GCC, Harvard Salata, K-State SEI, NCESR, Vanderbilt VSEC and Princeton Andlinger.\n- **Health-led:** NIEHS Health and Extreme Weather forecast.\n"
+  },
+  {
    "file": "funding/summaries/2026-10.md",
    "kind": "summary",
    "title": "Funding Tracker — Monthly Summary, October 2026",
@@ -3573,10 +4025,16 @@
    "kind": "watch",
    "title": "Funding Watch List",
    "date": "",
-   "markdown": "# Funding Watch List\n\nPrograms that suit the talent pool but are not open yet: forecasts, teaming\nlists, announced rounds without dates, and recurring programs whose next round\nhas not been posted. Rules: \"Watch List Rule\" in [CLAUDE.md](../CLAUDE.md).\nEvery funding scan re-checks each active row on its official page. When a\nprogram opens and qualifies, it is reported as a new call in that scan and its\nrow is marked \"Opened\". Rows that no longer fit are marked \"Dropped\". The\ntracker website shows active rows as \"Not open yet\".\n\n## Programs\n\n| Expected Opening | Sponsor | Program | Last Round / Expected Terms | Hao Lab Fit (score) | Watch Status | Official Page | Added | Last Checked |\n|---|---|---|---|---|---|---|---|---|\n| 2027-01 (expected; stated by NASA) | NASA SMD | ROSES-27 (Earth Science elements) | About 50 program elements; element list not yet published. In the current ROSES-25, A.17 Hydrosphere includes a Terrestrial Hydrology subelement (Step-2 due 2027-01-28, open now). New Investigator terms not stated in the notice | Remote-sensing ET and soil moisture, flash drought and hydrology (2.2), if ROSES-27 carries terrestrial hydrology or applied-sciences elements; 4 | Forecast: SMD says ROSES-27 will be released \"no later than January 2027\" | [NASA ROSES-27 notice](https://science.nasa.gov/researchers/solicitations/roses-2025/nasa-prepares-roses-27-to-advance-american-science-and-leadership-in-space/) | 2026-12-13 | 2026-12-13 |\n| 2027-01 (inferred from past cycles) | USGS Southeast Climate Adaptation Science Center (SE CASC, NC State) | 2027 Consortium Call for Project Ideas | 2026 call posted 2026-01-15, due 2026-02-27; Opportunity 1 up to $120K for 6 months to 2 years, with an \"Extreme or Compounding Events\" track (e.g. heat waves with droughts); Opportunity 2 Pipeline Concepts $500K-1M over 2-5 years. Lead PI must be at a Consortium institution (UTK is one) **and a current SE CASC Research Affiliate**; co-PIs from any institution | Compound heat-drought, flash drought and ecosystem recovery (2.2); decision support (2.4); UTK can lead; 5 | Not posted (recurring): past calls 2024-01-12, 2024-11-26, 2026-01-15; nothing on the site or in the November 2026 newsletter. Action: become a Research Affiliate before the call opens | [SE CASC 2026 call](https://secasc.ncsu.edu/2026/01/15/2026-project-opportunities/) | 2026-12-13 | 2026-12-13 |\n| 2027-02 (expected; stated by NCEAS) | NCEAS (UC Santa Barbara) | Morpho Initiative working groups, 2027 call | 2026 RFP due 2026-04-15: up to $125,000 over 2 years; groups of 12-16 researchers and practitioners meeting in person 3 times; 2-3 groups a year; academic, government, multilateral or nonprofit institutions of any nationality | Synthesis for managers on data center and SMR water withdrawals and thermal discharges (2.1) or flash drought management (2.2, 2.4); 4 | Forecast: \"Next Morpho Call for Proposals coming February 2027!\" | [NCEAS Morpho](https://www.nceas.ucsb.edu/morpho) | 2026-12-13 | 2026-12-13 |\n| 2027-02 (inferred from past cycles) | Foundation for Food & Agriculture Research (FFAR) | New Innovator in Food & Agriculture Research Award 2027 | 2026 round: nominations 2026-02-11 to 2026-03-18, invited applications due 2026-04-29; up to $150K a year for 3 years, no match. **One nominee per institution** (UTK internal selection). Nominee within 3 years of a tenure-track start and 8 years of the PhD; nominees with \"significant research experience\" (a substantial 3-5-year grant or over $1M) are excluded, so check the PI's DOE/ORNL grant. 2026 awards were contingent on FFAR funding | Remote-sensing decision support for flash drought, floods and irrigation (2.2, 2.4); 4 | Not posted (recurring): nominations opened 2025-01-08 and 2026-02-11 | [FFAR New Innovator](https://foundationfar.org/grants-funding/opportunities/new-innovator-in-food-agriculture-research-award-contingent-on-funding-availability/) | 2026-12-13 | 2026-12-13 |\n| 2027-04 (inferred from past cycles) | Internet Society Foundation | Research Grant Program 2027 (\"Greening the Internet\") | 2026 window 2026-04-07 to 2026-05-22; institutions up to US$500,000; public universities eligible, private institutions not; Fluxx registration at least 24 hours before the deadline. Theme: energy use, resource extraction and community impacts of Internet infrastructure | Data center energy, water and land footprint and local impacts (2.1); 5 | Not posted (recurring); the Foundation's 2027 Action Plan (November 2026) does not name the research program, so continuation is not confirmed | [ISOC Foundation Research](https://www.isocfoundation.org/grant-programme/research-grant-programme/) | 2026-12-13 | 2026-12-13 |\n| 2027-11 (inferred from past cycles) | UT Knoxville ISSE | 2028 Seed Grants | 2027 round (due 2026-12-09, closed): up to 5 grants of at most $60K, no F&A, calendar-year projects; UT faculty or staff PIs in multi-investigator, multi-disciplinary teams; one submission per PI; funded teams must submit external follow-on proposals through ISSE | Extreme hydrologic events and resilient energy-water systems (2.1, 2.2); 4 | Not posted (recurring): the 2027 RFP was posted in November 2026 (could not verify today: isse.utk.edu returned a Cloudflare block; terms from the [2026-11-25 scan](2026-11-25.md)) | [ISSE seed grants](https://isse.utk.edu/opportunities-for-faculty-students-partners/seed-grants/) | 2026-12-13 | 2026-12-13 |\n| Not announced | DOE (Office of Science and applied offices) | Genesis Mission, FY27 second Phase I competition | DE-FOA-0003612 FY26 Phase I applications were due 2026-05-01; Phase I $500K-$750K for 9 months; teams need partners from 2 of 3 categories (national lab or user facility; industry; university or nonprofit). Focus areas 10A Data Center Load Flexibility and 10B Data Center Thermal Management (incl. water use) are listed \"for FY26 and 27\" (Phase I only) | Data center load flexibility, cooling and water use (2.1) with ORNL as lab partner (2.3); 5 | Announced, no date: \"In FY27, DOE plans to amend the RFA or to issue an alternative funding opportunity\"; the current RFA is open only for Phase II from FY26 Phase I awardees (due 2026-12-17) | [DOE Genesis Mission RFA](https://science.osti.gov/grants/FOAs/Genesis-Mission) | 2026-12-13 | 2026-12-13 |\n| Not announced | DOE Office of Science | Early Career Research Program FY2027 | FY2026 DE-FOA-0003602: posted 2026-03-03, pre-application due 2026-03-24, full application 2026-06-02; about $875K over 5 years for university awards; PI must be untenured tenure-track assistant or associate professor within 10 years of the PhD (PI's PhD 2022). FY2026 BER section named E3SM, ELM and terrestrial hydrology | E3SM and ecosystem vulnerability (2.3); ET and soil-moisture hydrology (2.2); 5 | Not posted (recurring): earlier rounds posted 2022-11, 2023-12, 2025-01 and 2026-03 | [DOE SC Early Career](https://science.osti.gov/early-career) | 2026-12-13 | 2026-12-13 |\n| Not announced | NOAA NIDIS | Coping with Drought FY2027 | FY2026 round funded 9 two-year projects ($3.92M) on drought indicators and assessment; the NIDIS drought assessment NOFO NOAA-OAR-CPO-2025-27758 (due 2024-12-09) offered $250K-$500K. FY2024 was limited to tribes, so themes and eligibility change each round | Flash-drought indicators and decision support (2.2, 2.4); 5 | Not posted (recurring): \"typically offered every one to two years\" | [NIDIS Coping with Drought](https://www.drought.gov/drought-research/coping-with-drought-competition) | 2026-12-13 | 2026-12-13 |\n| Not announced | DOE BER | Regional severe weather and hazards research centers (repeat of the 2026 Dear Colleague Letter) | DCL of 2026-04-01 took applications through the FY2026 Open Call (DE-FOA-0003600), recommended by 2026-06-01; $20M total, at most $5M per award, 3 years, university- or lab-led, AI strongly encouraged; precedent FY2025 BER Resilience Centers (DE-FOA-0003464). The FY2027 Open Call BER section does not mention a repeat | Hydrological hazards, extremes and energy-infrastructure decision tools (2.2, 2.3, 2.4), as co-lead with ORNL; 4 | Not posted (recurring): rounds in FY2025 and FY2026; no FY2027 letter yet | [BER DCL 2026](https://science.osti.gov/-/media/ber/pdf/Funding/2026/BER-Dear-Colleague-Letter.pdf) | 2026-12-13 | 2026-12-13 |\n| Not announced | USDA NIFA | AFRI Foundational and Applied Science FY2027 | FY2026 NOFO USDA-NIFA-AFRI-011134 (posted 2025-08-01): relevant area deadlines 2025-12-04 to 2025-12-18 (A1401 Soil Health, A1411 Water Quantity and Quality, A1451 Landscape-Scale Production Systems, A1551 Precision Crop and Water Management, A1541 Data Science, A1651 Environmental and Natural Resource Economics); New Investigator seed grants up to $300K | Drought, ET and soil-moisture decision support for agriculture (2.2, 2.4) with ML and optimization; 4 | Not posted (recurring): no FY2027 NOFO yet (last cycle's was posted in August) | [NIFA AFRI FAS](https://www.nifa.usda.gov/grants/funding-opportunities/agriculture-food-research-initiative-foundational-applied-science) | 2026-12-13 | 2026-12-13 |\n| Not announced | NSF (multi-directorate) | FIRE, PD 25-345Y | Focus areas FIRE-MODEL, FIRE-WUI (incl. infrastructure and cascading-failure risk) and FIRE-NET; partners Moore Foundation, NASA, SERDP-ESTCP and Google; award size not stated; page updated 2026-09-25 | Wildfire-power grid interactions and Southeast fire risk (2.4), flash drought (2.2); 4 | Announced, no date: program description active, no due dates | [NSF FIRE](https://www.nsf.gov/funding/opportunities/fire-fire-science-innovations-through-research-education) | 2026-12-13 | 2026-12-13 |\n| Not announced | DOE ARPA-E | OPEN 2027 | Earlier rounds Vision OPEN 2024 (DE-FOA-0003387) and OPEN 2021 (DE-FOA-0002459); the teaming notice lists advanced grid, energy-infrastructure resilience and advanced computing among interest areas and stresses commercialization; award size not stated | AI data center grid integration and large-load siting (2.1); ARPA-E favors disruptive technology over planning tools; 4 | Teaming list only: TPL-0000082 posted 2026-12-01; NOFO \"expected to be issued in Winter 2027\" | [DOE eXCHANGE TPL-0000082](https://exchange.energy.gov/Default.aspx#FoaIdf2c20094-e37d-48cb-a7cb-508c1d816c5f) | 2026-12-13 | 2026-12-13 |\n| Not announced | DOE (Integrated Energy Systems Office) | STRONG-DS, DE-FOA-0003643 | Title only: \"System Tools for Resource Optimization and Operation for Next Generation Distribution Systems\"; description, amount and eligibility not stated | Optimization of distribution systems with large loads (2.1); scored from the title; needs a power-systems co-lead; 4 | Not published: listed in eXCHANGE as \"Not Published\" (record created 2026-07-20) | [DOE eXCHANGE](https://exchange.energy.gov/) | 2026-12-13 | 2026-12-13 |\n| Not announced | USGS | WRRA 104(g) General national competitive grants, next round | FY2026 G27AS00164: posted 2026-09-30, closed 2026-11-12; up to $120K per award, about 4 awards. **Only state Water Resources Research Institutes apply**, so the PI goes through the Tennessee institute (TNWRRC). The FY2027 PFAS-only round (G27AS00172) does not fit | Data center and SMR water withdrawals; drought and water supply (2.1, 2.2); 4 | Not posted (recurring): posted 2022-03, 2023-02, 2024-04, 2025-08 and 2026-09 | [Grants.gov G27AS00164](https://www.grants.gov/search-results-detail/364012) | 2026-12-13 | 2026-12-13 |\n| Not announced | LTER Network Office (at NCEAS) | 2027 SPARC synthesis competition | The 2026 RFP (2026-02-27) announces a 2027 SPARC competition with 2-3 awards; pays travel, logistics and analyst support for one in-person workshop at NCEAS plus virtual meetings; no salaries or new data collection; teams should include LTER researchers. The 2025 round was due 2025-04-09 | Cross-site synthesis of flash drought and heatwave effects on ET, carbon and recovery with flux data (2.2, 2.3); 4 | Announced, no date | [LTER RFP 2026](https://lternet.edu/stories/rfp-2026/) | 2026-12-13 | 2026-12-13 |\n| Not announced | Alfred P. Sloan Foundation | Sloan Research Fellowships 2028 (Earth System Science) | Nominations for the 2027 fellowships closed 2026-09-15; $75,000 over 2 years; candidate tenure-track and untenured on September 15 of the nomination year; nomination letter from the department head plus 3 support letters; at most 3 nominees per department per field | Hydro-climate extremes and E3SM work in Earth system science (2.2, 2.3); 4 | Not posted (recurring): cycle ends September 15; opening date not stated | [Sloan Fellowships](https://sloan.org/fellowships) | 2026-12-13 | 2026-12-13 |\n| Not announced | CLaSH (NSF Center for Land Surface Hazards) | Small Grant Program 2027-28 | The 2026-27 round (due 2027-01-15) is tracked as an open call; the 2025-26 round was due 2026-02-04; $20K-$40K including indirect costs, start May 1, open to the wider community, priorities change yearly | Soil moisture, ET and flash drought as preconditions of hazard cascades (2.2, 2.4); 4 | Not posted (recurring): annual since 2025-26 | [CLaSH 2026-27](https://www.geoclash.org/small-grant-program-2026-2027/) | 2026-12-13 | 2026-12-13 |\n| Not announced | National Alliance for Water Innovation (NAWI, DOE hub) | Regional Water Systems RFP (after RFI NAWI-5-2026) | RFP terms, eligibility and dates not stated; earlier RFPs NAWI-2-2021 and NAWI-3-2022 | Regional water portfolios under uncertainty and energy-water tradeoffs, incl. data center water demand (2.1, 2.4); 4 | Announced, no date: RFI only (could not verify the RFI text: the InfoReady portal needs JavaScript) | [NAWI opportunities](https://www.nawihub.org/funding/opportunities/) | 2026-12-13 | 2026-12-13 |\n| Not announced | Schmidt Sciences | Virtual Institute for the Carbon Cycle follow-on (\"VICC - 2\") | The 2024 VICC open call drew 170+ submissions; $45M went to 4 international teams. Schmidt does not accept unsolicited proposals | Soil moisture controls on carbon and E3SM ecosystem vulnerability (2.2, 2.3), as co-lead in a multi-institution team; 4 | Not published: the VICC page shows a \"VICC - 2\" card whose Apply link returns 404 | [Schmidt VICC](https://www.schmidtsciences.org/vicc/) | 2026-12-13 | 2026-12-13 |\n| Not announced | Water Research Foundation | Tailored Collaboration 2027 and data-center-related RFPs | Terms not stated (could not verify today) | Data center water use and utility planning (2.1); 4 | Not posted (recurring) (could not verify: waterrf.org returned 403) | [WRF funding](https://www.waterrf.org/research/funding-opportunities) | 2026-12-13 | 2026-12-13 |\n| Not announced | Microsoft Research | Microsoft Research Fellowship 2027 | The 2026 cycle (closed 2025-12-16) had an \"AI for clean electricity planning and deployment\" challenge, per the [2026-12-10 scan](2026-12-10.md); eligibility not re-verified today | AI for clean electricity planning, large loads and data center siting (2.1); 4 | Not posted (recurring) (could not verify: microsoft.com returned 403 or timed out) | [MSR Fellowship](https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/) | 2026-12-13 | 2026-12-13 |\n| Not announced | Tennessee Department of Economic and Community Development (TNECD) | Federal Innovation Grant Matching Fund (support program, not a research call) | Closed: funds fully subscribed. State match for Tennessee university proposals requesting over $1M from DOE, EDA or NSF in nuclear energy, mobility, life science or advanced computing; apply before the federal submission | Match for a large DOE or NSF data center + SMR proposal (2.1); support only; 4 | Not published: reopening depends on a new appropriation | [TNECD Federal Match](https://www.tn.gov/ecd/grants/additional-grants/federal-match-program.html) | 2026-12-13 | 2026-12-13 |\n"
+   "markdown": "# Funding Watch List\n\nPrograms that suit the talent pool but are not open yet: forecasts, teaming\nlists, announced rounds without dates, and recurring programs whose next round\nhas not been posted. Rules: \"Watch List Rule\" in [CLAUDE.md](../CLAUDE.md).\nEvery funding scan re-checks each active row on its official page. When a\nprogram opens and qualifies, it is reported as a new call in that scan and its\nrow is marked \"Opened\". Rows that no longer fit are marked \"Dropped\". The\ntracker website shows active rows as \"Not open yet\".\n\n## Programs\n\n| Expected Opening | Sponsor | Program | Last Round / Expected Terms | Hao Lab Fit (score) | Watch Status | Official Page | Added | Last Checked |\n|---|---|---|---|---|---|---|---|---|\n| 2027-01 (expected; stated by NASA) | NASA SMD | ROSES-27 (Earth Science elements) | About 50 program elements; element list not yet published. In the current ROSES-25, A.17 Hydrosphere includes a Terrestrial Hydrology subelement (Step-2 due 2027-01-28, open now). New Investigator terms not stated in the notice | Remote-sensing ET and soil moisture, flash drought and hydrology (2.2), if ROSES-27 carries terrestrial hydrology or applied-sciences elements; 4 | Forecast: SMD says ROSES-27 will be released \"no later than January 2027\"; no ROSES-27 document posted as of 2026-12-16 | [NASA ROSES-27 notice](https://science.nasa.gov/researchers/solicitations/roses-2025/nasa-prepares-roses-27-to-advance-american-science-and-leadership-in-space/) | 2026-12-13 | 2026-12-16 |\n| 2027-01 (inferred from past cycles) | USGS Southeast Climate Adaptation Science Center (SE CASC, NC State) | 2027 Consortium Call for Project Ideas | 2026 call posted 2026-01-15, due 2026-02-27; Opportunity 1 up to $120K for 6 months to 2 years, with an \"Extreme or Compounding Events\" track (e.g. heat waves with droughts); Opportunity 2 Pipeline Concepts $500K-1M over 2-5 years. Lead PI must be at a Consortium institution (UTK is one) **and a current SE CASC Research Affiliate**; co-PIs from any institution | Compound heat-drought, flash drought and ecosystem recovery (2.2); decision support (2.4); UTK can lead; 5 | Not posted (recurring): past calls 2024-01-12, 2024-11-26, 2026-01-15; nothing on the site or in the November 2026 newsletter. Action: become a Research Affiliate before the call opens | [SE CASC 2026 call](https://secasc.ncsu.edu/2026/01/15/2026-project-opportunities/) | 2026-12-13 | 2026-12-16 |\n| 2027-02 (expected; stated by NCEAS) | NCEAS (UC Santa Barbara) | Morpho Initiative working groups, 2027 call | 2026 RFP due 2026-04-15: up to $125,000 over 2 years; groups of 12-16 researchers and practitioners meeting in person 3 times; 2-3 groups a year; academic, government, multilateral or nonprofit institutions of any nationality | Synthesis for managers on data center and SMR water withdrawals and thermal discharges (2.1) or flash drought management (2.2, 2.4); 4 | Forecast: \"Next Morpho Call for Proposals coming February 2027!\" | [NCEAS Morpho](https://www.nceas.ucsb.edu/morpho) | 2026-12-13 | 2026-12-16 |\n| 2027-02 (inferred from past cycles) | Foundation for Food & Agriculture Research (FFAR) | New Innovator in Food & Agriculture Research Award 2027 | 2026 round: nominations 2026-02-11 to 2026-03-18, invited applications due 2026-04-29; up to $150K a year for 3 years, no match. **One nominee per institution** (UTK internal selection). Nominee within 3 years of a tenure-track start and 8 years of the PhD; nominees with \"significant research experience\" (a substantial 3-5-year grant or over $1M) are excluded, so check the PI's DOE/ORNL grant. 2026 awards were contingent on FFAR funding | Remote-sensing decision support for flash drought, floods and irrigation (2.2, 2.4); 4 | Not posted (recurring): nominations opened 2025-01-08 and 2026-02-11 | [FFAR New Innovator](https://foundationfar.org/grants-funding/opportunities/new-innovator-in-food-agriculture-research-award-contingent-on-funding-availability/) | 2026-12-13 | 2026-12-16 |\n| 2027-02 (expected; stated by ISOC Foundation) | Internet Society Foundation | Research Grant Program 2027 (\"Sustainable Internet Infrastructure\") | 2026 window 2026-04-07 to 2026-05-22; institutions up to US$500,000; public universities eligible, private institutions not; Fluxx registration at least 24 hours before the deadline. Theme: energy use, resource extraction and community impacts of Internet infrastructure | Data center energy, water and land footprint and local impacts (2.1); 5 | Opened: reported in 2026-12-16.md (LOIs 2027-02-02 to 2027-02-25) | [ISOC Foundation Research](https://www.isocfoundation.org/grant-programme/research-grant-programme/) | 2026-12-13 | 2026-12-16 |\n| 2027-11 (inferred from past cycles) | UT Knoxville ISSE | 2028 Seed Grants | 2027 round (due 2026-12-09, closed): up to 5 grants of at most $60K, no F&A, calendar-year projects; UT faculty or staff PIs in multi-investigator, multi-disciplinary teams; one submission per PI; funded teams must submit external follow-on proposals through ISSE | Extreme hydrologic events and resilient energy-water systems (2.1, 2.2); 4 | Not posted (recurring): the 2027 RFP was posted in November 2026 and FY27 winners are listed (verified on isse.utk.edu 2026-12-16) | [ISSE seed grants](https://isse.utk.edu/opportunities-for-faculty-students-partners/seed-grants/) | 2026-12-13 | 2026-12-16 |\n| Not announced | DOE (Office of Science and applied offices) | Genesis Mission, FY27 second Phase I competition | DE-FOA-0003612 FY26 Phase I applications were due 2026-05-01; Phase I $500K-$750K for 9 months; teams need partners from 2 of 3 categories (national lab or user facility; industry; university or nonprofit). Focus areas 10A Data Center Load Flexibility and 10B Data Center Thermal Management (incl. water use) are listed \"for FY26 and 27\" (Phase I only) | Data center load flexibility, cooling and water use (2.1) with ORNL as lab partner (2.3); 5 | Dropped: Amendment 000004 (2026-12-16) extends DE-FOA-0003612 to 2027-09-30 only for FY27 Phase II applications from FY26 Phase I awardees with a \"Go\"; \"No other Phase I or Phase II applications will be considered under this RFA in FY27\", and the plan for a second Phase I competition was removed. Report a separate Genesis NOFO as a new call if one appears | [DOE Genesis Mission RFA](https://science.osti.gov/grants/FOAs/Genesis-Mission) | 2026-12-13 | 2026-12-16 |\n| Not announced | DOE Office of Science | Early Career Research Program FY2027 | FY2026 DE-FOA-0003602: posted 2026-03-03, pre-application due 2026-03-24, full application 2026-06-02; about $875K over 5 years for university awards; PI must be untenured tenure-track assistant or associate professor within 10 years of the PhD (PI's PhD 2022). FY2026 BER section named E3SM, ELM and terrestrial hydrology | E3SM and ecosystem vulnerability (2.3); ET and soil-moisture hydrology (2.2); 5 | Not posted (recurring): earlier rounds posted 2022-11, 2023-12, 2025-01 and 2026-03 | [DOE SC Early Career](https://science.osti.gov/early-career) | 2026-12-13 | 2026-12-16 |\n| Not announced | NOAA NIDIS | Coping with Drought FY2027 | FY2026 round funded 9 two-year projects ($3.92M) on drought indicators and assessment; the NIDIS drought assessment NOFO NOAA-OAR-CPO-2025-27758 (due 2024-12-09) offered $250K-$500K. FY2024 was limited to tribes, so themes and eligibility change each round | Flash-drought indicators and decision support (2.2, 2.4); 5 | Not posted (recurring): \"typically offered every one to two years\" | [NIDIS Coping with Drought](https://www.drought.gov/drought-research/coping-with-drought-competition) | 2026-12-13 | 2026-12-16 |\n| Not announced | DOE BER | Regional severe weather and hazards research centers (repeat of the 2026 Dear Colleague Letter) | DCL of 2026-04-01 took applications through the FY2026 Open Call (DE-FOA-0003600), recommended by 2026-06-01; $20M total, at most $5M per award, 3 years, university- or lab-led, AI strongly encouraged; precedent FY2025 BER Resilience Centers (DE-FOA-0003464). The FY2027 Open Call BER section does not mention a repeat | Hydrological hazards, extremes and energy-infrastructure decision tools (2.2, 2.3, 2.4), as co-lead with ORNL; 4 | Not posted (recurring): rounds in FY2025 and FY2026; no FY2027 letter yet | [BER DCL 2026](https://science.osti.gov/-/media/ber/pdf/Funding/2026/BER-Dear-Colleague-Letter.pdf) | 2026-12-13 | 2026-12-16 |\n| Not announced | USDA NIFA | AFRI Foundational and Applied Science FY2027 | FY2026 NOFO USDA-NIFA-AFRI-011134 (posted 2025-08-01): relevant area deadlines 2025-12-04 to 2025-12-18 (A1401 Soil Health, A1411 Water Quantity and Quality, A1451 Landscape-Scale Production Systems, A1551 Precision Crop and Water Management, A1541 Data Science, A1651 Environmental and Natural Resource Economics); New Investigator seed grants up to $300K | Drought, ET and soil-moisture decision support for agriculture (2.2, 2.4) with ML and optimization; 4 | Not posted (recurring): no FY2027 NOFO yet (last cycle's was posted in August); the AFRI deadlines page says FY 2027 deadlines \"will be announced in all FY 2027 NOFOs\" | [NIFA AFRI FAS](https://www.nifa.usda.gov/grants/funding-opportunities/agriculture-food-research-initiative-foundational-applied-science) | 2026-12-13 | 2026-12-16 |\n| Not announced | NSF (multi-directorate) | FIRE, PD 25-345Y | Focus areas FIRE-MODEL, FIRE-WUI (incl. infrastructure and cascading-failure risk) and FIRE-NET; partners Moore Foundation, NASA, SERDP-ESTCP and Google; award size not stated; page updated 2026-09-25 | Wildfire-power grid interactions and Southeast fire risk (2.4), flash drought (2.2); 4 | Announced, no date: program description active, no due dates | [NSF FIRE](https://www.nsf.gov/funding/opportunities/fire-fire-science-innovations-through-research-education) | 2026-12-13 | 2026-12-16 |\n| Not announced | DOE ARPA-E | OPEN 2027 | Earlier rounds Vision OPEN 2024 (DE-FOA-0003387) and OPEN 2021 (DE-FOA-0002459); the teaming notice lists advanced grid, energy-infrastructure resilience and advanced computing among interest areas and stresses commercialization; award size not stated | AI data center grid integration and large-load siting (2.1); ARPA-E favors disruptive technology over planning tools; 4 | Teaming list only: TPL-0000082 posted 2026-12-01; NOFO \"expected to be issued in Winter 2027\" | [DOE eXCHANGE TPL-0000082](https://exchange.energy.gov/Default.aspx#FoaIdf2c20094-e37d-48cb-a7cb-508c1d816c5f) | 2026-12-13 | 2026-12-16 |\n| Not announced | DOE (Integrated Energy Systems Office) | STRONG-DS, DE-FOA-0003643 | Title only: \"System Tools for Resource Optimization and Operation for Next Generation Distribution Systems\"; description, amount and eligibility not stated | Optimization of distribution systems with large loads (2.1); scored from the title; needs a power-systems co-lead; 4 | Not published: listed in eXCHANGE as \"Not Published\" (record created 2026-07-20) | [DOE eXCHANGE](https://exchange.energy.gov/) | 2026-12-13 | 2026-12-16 |\n| Not announced | USGS | WRRA 104(g) General national competitive grants, next round | FY2026 G27AS00164: posted 2026-09-30, closed 2026-11-12; up to $120K per award, about 4 awards. **Only state Water Resources Research Institutes apply**, so the PI goes through the Tennessee institute (TNWRRC). The FY2027 PFAS-only round (G27AS00172) does not fit | Data center and SMR water withdrawals; drought and water supply (2.1, 2.2); 4 | Not posted (recurring): posted 2022-03, 2023-02, 2024-04, 2025-08 and 2026-09 | [Grants.gov G27AS00164](https://www.grants.gov/search-results-detail/364012) | 2026-12-13 | 2026-12-16 |\n| 2027-02 (inferred from past cycles) | LTER Network Office (at NCEAS) | 2027 SPARC synthesis competition | The 2026 RFP (2026-02-27) announces a 2027 SPARC competition with 2-3 awards; pays travel, logistics and analyst support for one in-person workshop at NCEAS plus virtual meetings; no salaries or new data collection; teams should include LTER researchers. The 2025 round was due 2025-04-09 | Cross-site synthesis of flash drought and heatwave effects on ET, carbon and recovery with flux data (2.2, 2.3); 4 | Announced, no date: \"We expect to fund 2-3 SPARC proposals in 2027\"; the Network Office releases one RFP a year (past RFPs 2025-03-30 and 2026-02-27) | [LTER RFP 2026](https://lternet.edu/stories/rfp-2026/) | 2026-12-13 | 2026-12-16 |\n| Not announced | Alfred P. Sloan Foundation | Sloan Research Fellowships 2028 (Earth System Science) | Nominations for the 2027 fellowships closed 2026-09-15; $75,000 over 2 years; candidate tenure-track and untenured on September 15 of the nomination year; nomination letter from the department head plus 3 support letters; at most 3 nominees per department per field | Hydro-climate extremes and E3SM work in Earth system science (2.2, 2.3); 4 | Not posted (recurring): cycle ends September 15; opening date not stated | [Sloan Fellowships](https://sloan.org/fellowships) | 2026-12-13 | 2026-12-16 |\n| Not announced | CLaSH (NSF Center for Land Surface Hazards) | Small Grant Program 2027-28 | The 2026-27 round (due 2027-01-15) is tracked as an open call; the 2025-26 round was due 2026-02-04; $20K-$40K including indirect costs, start May 1, open to the wider community, priorities change yearly | Soil moisture, ET and flash drought as preconditions of hazard cascades (2.2, 2.4); 4 | Not posted (recurring): annual since 2025-26 | [CLaSH 2026-27](https://www.geoclash.org/small-grant-program-2026-2027/) | 2026-12-13 | 2026-12-16 |\n| Not announced | National Alliance for Water Innovation (NAWI, DOE hub) | Regional Water Systems RFP (after RFI NAWI-5-2026) | RFI NAWI-5-2026 (closed 2026-09-12) asked about regional studies of non-traditional and decentralized water sources and \"cross-sectoral benefits among water and electric power systems at the regional scale\"; RFP terms, eligibility and dates not stated; earlier RFPs NAWI-2-2021 and NAWI-3-2022 | Regional water portfolios under uncertainty and energy-water tradeoffs, incl. data center water demand (2.1, 2.4); 4 | Announced, no date: RFI only; no RFP posted (RFI text verified through the InfoReady portal record 2026-12-16) | [NAWI opportunities](https://www.nawihub.org/funding/opportunities/) | 2026-12-13 | 2026-12-16 |\n| Not announced | Schmidt Sciences | Virtual Institute for the Carbon Cycle follow-on (\"VICC - 2\") | The 2024 VICC open call drew 170+ submissions; $45M went to 4 international teams. Schmidt does not accept unsolicited proposals | Soil moisture controls on carbon and E3SM ecosystem vulnerability (2.2, 2.3), as co-lead in a multi-institution team; 4 | Not published: the VICC page shows a \"VICC - 2\" card whose Apply link returns 404 | [Schmidt VICC](https://www.schmidtsciences.org/vicc/) | 2026-12-13 | 2026-12-16 |\n| Not announced | Water Research Foundation | Tailored Collaboration 2027 and data-center-related RFPs | Terms not stated (could not verify today) | Data center water use and utility planning (2.1); 4 | Not posted (recurring) (could not verify: waterrf.org returned a Cloudflare 403 on 2026-12-13 and 2026-12-16) | [WRF funding](https://www.waterrf.org/research/funding-opportunities) | 2026-12-13 | 2026-12-16 |\n| Not announced | Microsoft Research | Microsoft Research Fellowship 2027 | 2026 cycle: call 2025-11-04, deadline 2025-12-16 (closed); research challenge \"AI for clean electricity planning and deployment\" (data center power, interconnection queues, siting); faculty propose and name a PhD student; U.S. award $47,000 as an unrestricted gift | AI for clean electricity planning, large loads and data center siting (2.1); 4 | Not posted (recurring): no 2027 call by 2026-12-16 although the 2026 call opened 2025-11-04, so it may be late or discontinued | [MSR Fellowship](https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/) | 2026-12-13 | 2026-12-16 |\n| Not announced | Tennessee Department of Economic and Community Development (TNECD) | Federal Innovation Grant Matching Fund (support program, not a research call) | Closed: funds fully subscribed. State match for Tennessee university proposals requesting over $1M from DOE, EDA or NSF in nuclear energy, mobility, life science or advanced computing; apply before the federal submission | Match for a large DOE or NSF data center + SMR proposal (2.1); support only; 4 | Not published: reopening depends on a new appropriation | [TNECD Federal Match](https://www.tn.gov/ecd/grants/additional-grants/federal-match-program.html) | 2026-12-13 | 2026-12-16 |\n"
   }
  ],
  "log": [
+  {
+   "sha": "7ef4834",
+   "date": "2026-12-13T21:35:54+00:00",
+   "subject": "Fill the funding watch list: 23 programs not open yet (2026-12-13)",
+   "kind": "update"
+  },
   {
    "sha": "5f5d03d",
    "date": "2026-12-13T21:25:07+00:00",

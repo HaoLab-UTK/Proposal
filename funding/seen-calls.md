@@ -24,3 +24,4 @@ closed calls are removed.
 | 2026-11-22 | Alfred P. Sloan Foundation | Energy and Environment program, unsolicited letters of inquiry | not stated | https://sloan.org/programs/research/energy-and-environment | summaries/2026-11.md |
 | 2026-11-25 | UT Knoxville Institute for a Secure and Sustainable Environment (ISSE) | Request for Proposals for 2027 Seed Grant Funding | not stated | https://isse.utk.edu/opportunities-for-faculty-students-partners/seed-grants/ | 2026-11-25.md |
 | 2026-12-04 | DOE ARPA-E | Frontier Advancement in Scalable Technologies for Energy Resilience (FASTER) | DE-FOA-0003642 | https://www.grants.gov/search-results-detail/364330 | 2026-12-04.md |
+| 2026-12-16 | Internet Society Foundation | Research Grant Program 2027 (Sustainable Internet Infrastructure theme) | not stated | https://www.isocfoundation.org/grant-programme/research-grant-programme/ | 2026-12-16.md |
